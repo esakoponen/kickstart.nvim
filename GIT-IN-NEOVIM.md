@@ -22,6 +22,85 @@ tools have been tried as they are.
 Everything else below is **not installed**: blame.nvim, diffview-plus.nvim, vim-fugitive,
 agitator.nvim, git.nvim, git-blame.nvim, gitlineage.nvim, neogit, lazygit.nvim and snacks.nvim.
 
+## Keys
+
+`ä` and `ö` stand for `]` and `[` on the Finnish keyboard, so `äh` is `]h`. Plugin defaults that
+use `~`, `[`, `]` or `\` need AltGr unless they are bracket pairs, which `ä`/`ö` reach.
+
+### Mapped in this configuration
+
+| Key                         | Where                                    | Action                                                              | From                   |
+| --------------------------- | ---------------------------------------- | ------------------------------------------------------------------- | ---------------------- |
+| `<leader>gg`                | anywhere                                 | changed files (git status) picker                                   | fzf-lua `git_status`   |
+| `<leader>gl` / `<leader>gL` | anywhere                                 | log picker for the repo / for this file                             | fzf-lua `git_commits`  |
+| `<leader>gB`                | anywhere                                 | branches picker                                                     | fzf-lua `git_branches` |
+| `äh` / `öh`                 | files git tracks                         | next / previous hunk                                                | gitsigns `nav_hunk`    |
+| `äH` / `öH`                 | files git tracks                         | last / first hunk                                                   | gitsigns `nav_hunk`    |
+| `<leader>gs` / `<leader>gr` | files git tracks (visual: the selection) | stage / reset the hunk; `<leader>gs` on a staged hunk unstages it   | gitsigns               |
+| `<leader>gS` / `<leader>gR` | files git tracks                         | stage / reset the whole buffer                                      | gitsigns               |
+| `<leader>gp`                | files git tracks                         | preview the hunk inline                                             | gitsigns               |
+| `<leader>gb`                | files git tracks                         | blame this line: the full commit in a float                         | gitsigns `blame_line`  |
+| `<leader>gd`                | files git tracks                         | diff this file against the index, in a split                        | gitsigns `diffthis`    |
+| `<leader>ub`                | files git tracks                         | toggle inline blame on the cursor line                              | gitsigns               |
+| `ih`                        | files git tracks (operator, visual)      | the hunk as a textobject: `dih`, `vih`                              | gitsigns `select_hunk` |
+| `<leader>gb`                | `git mergetool`'s LOCAL / REMOTE panes   | the commit behind the line: hash, author, committer, dates, message | own code in `init.lua` |
+| `äc` / `öc`                 | diff mode, merge panes                   | next / previous change or conflict                                  | Neovim                 |
+| `do` / `dp`                 | diff mode                                | take the other side's change / push yours to the other side         | Neovim                 |
+| `<leader>f`                 | a commit message                         | rewrap the body at 72 columns                                       | own code in `init.lua` |
+
+[KEYBINDINGS.md](KEYBINDINGS.md), "Git", has the full list with merge-conflict commands.
+
+### Default keys inside the installed plugins' views
+
+These need no mapping: the plugin sets them in its own picker or window.
+
+| Key                            | Where                                | Action                                                                      |
+| ------------------------------ | ------------------------------------ | --------------------------------------------------------------------------- |
+| `Enter`                        | fzf-lua status picker (`<leader>gg`) | open the file                                                               |
+| `left` / `right`               | fzf-lua status picker                | stage / unstage the file                                                    |
+| `ctrl-x`                       | fzf-lua status picker                | reset the file (discards its changes)                                       |
+| `Enter`                        | fzf-lua repo log (`<leader>gl`)      | check out the commit (detached HEAD)                                        |
+| `ctrl-d`                       | fzf-lua repo log                     | list the commit's changed files, each with its diff in the preview          |
+| `Enter`                        | fzf-lua file log (`<leader>gL`)      | open the file as it was in that commit                                      |
+| `ctrl-s` / `ctrl-v` / `ctrl-t` | fzf-lua file log and blame           | the same in a split / vertical split / tab                                  |
+| `ctrl-y`                       | fzf-lua repo log, file log and blame | copy the commit hash                                                        |
+| `Enter`                        | fzf-lua blame (`:FzfLua git_blame`)  | jump to the line                                                            |
+| `Enter`                        | fzf-lua branches (`<leader>gB`)      | switch to the branch                                                        |
+| `ctrl-a` / `ctrl-x`            | fzf-lua branches                     | create a branch named by the query / delete the branch                      |
+| `Tab`, `alt-a`, then `alt-q`   | any fzf-lua file list                | select entries / all of them, then send them to the quickfix list           |
+| `s` / `S` / `e`                | `:Gitsigns blame` panel              | show the line's commit in a vertical split / a new tab / the current window |
+| `r` / `R`                      | `:Gitsigns blame` panel              | blame again at the line's commit / at its parent                            |
+| `d`                            | `:Gitsigns blame` panel              | diff the line's commit, in a tab                                            |
+| `Enter`                        | `:Gitsigns blame` panel              | menu of the keys above; hold `Alt` to use them while the menu is open       |
+
+gitsigns also has `Enter`, `<C-o>` and `<C-i>` for moving through commits in a `show_commit` buffer.
+They sit behind its experimental `_commit_maps` option, which is off by default and not set here.
+
+### Default keys if mini.diff were enabled
+
+| Key                      | Action                              | Clash                                                      |
+| ------------------------ | ----------------------------------- | ---------------------------------------------------------- |
+| `gh` / `gH`              | apply / reset the hunks in a region | `gh` is Neovim's "start Select mode", rarely used          |
+| `gh` (operator)          | the hunk as a textobject            | gitsigns' `ih` does the same                               |
+| `äh` / `öh`, `äH` / `öH` | next / previous, last / first hunk  | the same keys as gitsigns; gitsigns' buffer-local maps win |
+
+Enabling mini.diff for the one-commit buffer only (see "B with mini.diff") avoids the clash.
+mini.git sets no keys; its docs suggest mapping `show_at_cursor` yourself.
+
+### Default keys of the plugins not installed
+
+| Plugin          | Where                | Keys                                                                                                                                         |
+| --------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| blame.nvim      | blame window         | `<TAB>` / `<BS>` blame at the line's commit / back, `i` commit info, `<CR>` show the commit, `y` copy the hash, `o` open in browser          |
+| vim-fugitive    | `:Git blame` split   | `<CR>` open the commit, `o` / `O` / `p` in a split / tab / preview, `-` reblame at the commit, `P` / `~` at a parent, `A` / `C` / `D` resize |
+| gitlineage.nvim | history split        | `äc` / `öc` next / previous commit, `yc` copy the hash, `<CR>` open the commit in diffview                                                   |
+| diffview-plus   | its tab              | `g?` lists the keys                                                                                                                          |
+| neogit          | its buffers          | `?` lists the keys                                                                                                                           |
+| lazygit, tig    | the terminal program | `?` (lazygit) or `h` (tig) lists the keys                                                                                                    |
+
+agitator.nvim, git-blame.nvim and the git.nvim plugins expose commands or functions and leave the keys
+to you. fugitive's `~` needs AltGr.
+
 ## Requirements
 
 **A. Blame for every line, toggled per buffer.** One key shows, for every line of the open file,
