@@ -78,7 +78,7 @@ unless the questions below say otherwise.
 
 | Tool | What it shows | Notes |
 |---|---|---|
-| **gitsigns** `:Gitsigns show_commit <hash> [vsplit\|tabnew]` (installed) | `git show` in a buffer: header, message and the full unified diff. Enter on a diff line opens that file's version at that line; Enter on the `parent` line moves to the parent commit; `<C-o>` / `<C-i>` go back and forward. | Closest to the goal with no new code. One commit only; no file list at the top and no folding per file. |
+| **gitsigns** `:Gitsigns show_commit <hash> [vsplit\|tabnew]` (installed) | `git show` in a buffer: header, message and the full unified diff. Its own keys (Enter on a diff line opens that file's version at that line, Enter on the `parent` line moves to the parent commit, `<C-o>` / `<C-i>` go back and forward) sit behind the experimental `_commit_maps` option, which is off by default and not set here. Without it the buffer is plain text. | Closest to the goal with no new code. One commit only; no file list at the top and no folding per file. |
 | **fzf-lua** `git_commits` preview (installed, `<leader>gl`) | Each commit's `git show` in the preview pane while browsing the log. | Preview only; you cannot move into it. |
 | `git show` in a scratch buffer (built in) | `:new`, read in `git show <hash>`, `filetype=git`: diff highlighting comes for free. | Jumping into files and folding would be a few lines of Lua each. |
 | **nvim.difftool** (built into Neovim 0.12 and later, `:packadd nvim.difftool`) | `:DiffTool {left} {right}` shows a side-by-side directory diff and puts the changed files in the quickfix list. Configured as git's difftool, `git difftool -d <hash>^!` shows a whole commit. | Started from the shell by git, not from a running Neovim. |
@@ -97,7 +97,8 @@ with tig is the file list at the top, moving between files, and folding.
    - A Neovim buffer can be searched, can use this config's keys, and can share code with the other
      two features.
    - lazygit or tig in a float gives every feature at once, with nothing to build.
-2. **Building on gitsigns `show_commit`, or our own `git show` buffer?** gitsigns needs only a key;
+2. **Building on gitsigns `show_commit`, or our own `git show` buffer?** gitsigns needs only a key,
+   plus `_commit_maps = true` in its setup for the in-buffer keys (an experimental option);
    our own buffer could add the file list (`git show --stat`) and per-file folding.
 3. **Layout.** One buffer, as tig does; a file panel plus a diff pane, as diffview does; or a tab per
    commit?
