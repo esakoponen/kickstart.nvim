@@ -3,16 +3,16 @@
 Git tools and plugins for Neovim, weighed against two requirements. For each tool: what it is, how
 it covers each requirement, and whether it fits this configuration.
 
-**Status:** analysis only. Nothing is installed or changed. Researched on 2026-11-30 from each
-project's README, `doc/*.txt` and source. The installed gitsigns and mini.diff were tested headless
-against this repository. Colours are each plugin's defaults; whether to change them waits until the
-tools have been tried as they are.
+**Status:** analysis; no plugin was installed. Every gitsigns feature now has a key (see "Keys").
+Researched on 2026-11-30 from each project's README, `doc/*.txt` and source. The installed gitsigns
+and mini.diff were tested headless against this repository. Colours are each plugin's defaults;
+whether to change them waits until the tools have been tried as they are.
 
 ## What is installed
 
 | Tool             | State                              | Used for                                                                                                                             |
 | ---------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| gitsigns.nvim    | installed, enabled                 | change signs, hunk stage/reset/preview, `<leader>gb` blame line, `<leader>ub` inline blame, `:Gitsigns blame`                        |
+| gitsigns.nvim    | installed, enabled                 | every feature on a key: signs, hunks, blame (`<leader>gb`, `ga`, `ub`), diffs, quickfix, revisions; see "Keys"                       |
 | fzf-lua          | installed, enabled                 | git pickers: `<leader>gg` status, `<leader>gl` / `<leader>gL` log (repo / file), `<leader>gB` branches; `:FzfLua git_blame` (no key) |
 | mini.nvim        | installed, git modules not enabled | holds mini.diff and mini.git; `init.lua` sets up only its ai, surround, statusline and pairs modules                                 |
 | Merge-view blame | own code in `init.lua`             | not a plugin: hash and author on conflicting lines in `git mergetool`'s LOCAL and REMOTE panes                                       |
@@ -29,24 +29,37 @@ use `~`, `[`, `]` or `\` need AltGr unless they are bracket pairs, which `ä`/`�
 
 ### Mapped in this configuration
 
-| Key                         | Where                                    | Action                                                              | From                   |
-| --------------------------- | ---------------------------------------- | ------------------------------------------------------------------- | ---------------------- |
-| `<leader>gg`                | anywhere                                 | changed files (git status) picker                                   | fzf-lua `git_status`   |
-| `<leader>gl` / `<leader>gL` | anywhere                                 | log picker for the repo / for this file                             | fzf-lua `git_commits`  |
-| `<leader>gB`                | anywhere                                 | branches picker                                                     | fzf-lua `git_branches` |
-| `äh` / `öh`                 | files git tracks                         | next / previous hunk                                                | gitsigns `nav_hunk`    |
-| `äH` / `öH`                 | files git tracks                         | last / first hunk                                                   | gitsigns `nav_hunk`    |
-| `<leader>gs` / `<leader>gr` | files git tracks (visual: the selection) | stage / reset the hunk; `<leader>gs` on a staged hunk unstages it   | gitsigns               |
-| `<leader>gS` / `<leader>gR` | files git tracks                         | stage / reset the whole buffer                                      | gitsigns               |
-| `<leader>gp`                | files git tracks                         | preview the hunk inline                                             | gitsigns               |
-| `<leader>gb`                | files git tracks                         | blame this line: the full commit in a float                         | gitsigns `blame_line`  |
-| `<leader>gd`                | files git tracks                         | diff this file against the index, in a split                        | gitsigns `diffthis`    |
-| `<leader>ub`                | files git tracks                         | toggle inline blame on the cursor line                              | gitsigns               |
-| `ih`                        | files git tracks (operator, visual)      | the hunk as a textobject: `dih`, `vih`                              | gitsigns `select_hunk` |
-| `<leader>gb`                | `git mergetool`'s LOCAL / REMOTE panes   | the commit behind the line: hash, author, committer, dates, message | own code in `init.lua` |
-| `äc` / `öc`                 | diff mode, merge panes                   | next / previous change or conflict                                  | Neovim                 |
-| `do` / `dp`                 | diff mode                                | take the other side's change / push yours to the other side         | Neovim                 |
-| `<leader>f`                 | a commit message                         | rewrap the body at 72 columns                                       | own code in `init.lua` |
+| Key                         | Where                                    | Action                                                              | From                                  |
+| --------------------------- | ---------------------------------------- | ------------------------------------------------------------------- | ------------------------------------- |
+| `<leader>gg`                | anywhere                                 | changed files (git status) picker                                   | fzf-lua `git_status`                  |
+| `<leader>gl` / `<leader>gL` | anywhere                                 | log picker for the repo / for this file                             | fzf-lua `git_commits`                 |
+| `<leader>gB`                | anywhere                                 | branches picker                                                     | fzf-lua `git_branches`                |
+| `äh` / `öh`                 | files git tracks                         | next / previous hunk                                                | gitsigns `nav_hunk`                   |
+| `äH` / `öH`                 | files git tracks                         | last / first hunk                                                   | gitsigns `nav_hunk`                   |
+| `<leader>gs` / `<leader>gr` | files git tracks (visual: the selection) | stage / reset the hunk; `<leader>gs` on a staged hunk unstages it   | gitsigns                              |
+| `<leader>gS` / `<leader>gR` | files git tracks                         | stage / reset the whole buffer                                      | gitsigns                              |
+| `<leader>gU`                | files git tracks                         | unstage the whole buffer                                            | gitsigns `reset_buffer_index`         |
+| `<leader>gp` / `<leader>gP` | files git tracks                         | preview the hunk inline / in a popup                                | gitsigns                              |
+| `<leader>gb`                | files git tracks                         | blame this line: the full commit in a float                         | gitsigns `blame_line`                 |
+| `<leader>ga`                | files git tracks                         | blame every line, in a split (annotate)                             | gitsigns `blame`                      |
+| `<leader>gd` / `<leader>gD` | files git tracks                         | diff this file against the index / the last commit, in a split      | gitsigns `diffthis`                   |
+| `<leader>gq` / `<leader>gQ` | files git tracks                         | hunks of this file / of the whole repo into the quickfix list       | gitsigns `setqflist`                  |
+| `<leader>go`                | files git tracks                         | open a commit: message and full diff                                | gitsigns `show_commit`                |
+| `<leader>gv`                | files git tracks                         | this file as it was in a revision                                   | gitsigns `show`                       |
+| `<leader>gc` / `<leader>gC` | files git tracks                         | compare the signs against a revision / against the index again      | gitsigns `change_base` / `reset_base` |
+| `<leader>ub`                | files git tracks                         | toggle inline blame on the cursor line                              | gitsigns                              |
+| `<leader>uW` / `<leader>uL` | files git tracks                         | toggle word diff / changed-line backgrounds                         | gitsigns                              |
+| `<leader>uN` / `<leader>uG` | files git tracks                         | toggle changed-line numbers / git signs                             | gitsigns                              |
+| `<leader>uD`                | files git tracks                         | toggle removed lines shown in place (deprecated upstream)           | gitsigns `toggle_deleted`             |
+| `ih`                        | files git tracks (operator, visual)      | the hunk as a textobject: `dih`, `vih`                              | gitsigns `select_hunk`                |
+| `<leader>gb`                | `git mergetool`'s LOCAL / REMOTE panes   | the commit behind the line: hash, author, committer, dates, message | own code in `init.lua`                |
+| `äc` / `öc`                 | diff mode, merge panes                   | next / previous change or conflict                                  | Neovim                                |
+| `do` / `dp`                 | diff mode                                | take the other side's change / push yours to the other side         | Neovim                                |
+| `<leader>f`                 | a commit message                         | rewrap the body at 72 columns                                       | own code in `init.lua`                |
+
+`<leader>go`, `<leader>gv` and `<leader>gc` use a commit hash under the cursor as it is, and
+otherwise prompt for a revision, pre-filled with `HEAD` (`go`) or `HEAD~` (`gv`, `gc`). The `<leader>u`
+git toggles are global: they apply to every buffer gitsigns has attached.
 
 [KEYBINDINGS.md](KEYBINDINGS.md), "Git", has the full list with merge-conflict commands.
 
@@ -154,7 +167,7 @@ under [A in a column of its own](#a-in-a-column-of-its-own).
 
 | How                   | Shows                                                                                         | Keys                                                                        |
 | --------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `:Gitsigns blame`     | split to the left, scroll-bound: hash, author, date per line, coloured per commit, age stripe | `s` shows the commit, `S` in a tab, `r` reblames at it; `Enter` lists these |
+| `<leader>ga`          | split to the left, scroll-bound: hash, author, date per line, coloured per commit, age stripe | `s` shows the commit, `S` in a tab, `r` reblames at it; `Enter` lists these |
 | `<leader>ub` (mapped) | author, relative date and summary at the end of the cursor line only; your lines say "You"    | toggle on and off                                                           |
 | `<leader>gb` (mapped) | the full commit behind the cursor line, in a float                                            | —                                                                           |
 
@@ -362,11 +375,11 @@ Nothing ready-made gives the layout described in A. It would be written as a win
 
 ## Recommendation
 
-1. **B:** use gitsigns, which is installed and tested. Next step: a key that takes a hash, opens
-   `:Gitsigns show <sha>` and sets `change_base <sha>~`. Try `toggle_linehl` and `toggle_deleted`
+1. **B:** use gitsigns, which is installed and tested. With the keys added: `<leader>gv` on the
+   hash, then `<leader>gc` with `<sha>~`. One key doing both is the next step. Try `toggle_linehl` and `toggle_deleted`
    with their default colours. If the deprecated `toggle_deleted` or the global toggles get in the
    way, switch the commit buffer to mini.diff's overlay instead.
-2. **A:** first use `:Gitsigns blame` and `<leader>ub` for a while. If reading names in a split is
+2. **A:** first use `<leader>ga` and `<leader>ub` for a while. If reading names in a split is
    too slow for "mine or not", try blame.nvim's `virtual` view, the only ready-made blame on every
    line of the file's own window. If neither works, write the status-column version above, which is
    the layout first asked for.

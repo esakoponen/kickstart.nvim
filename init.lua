@@ -592,12 +592,41 @@ require('gitsigns').setup({
     map('x', '<leader>gr', function() gs.reset_hunk({ vim.fn.line('.'), vim.fn.line('v') }) end, 'Reset selection')
     map('n', '<leader>gS', gs.stage_buffer, 'Stage whole buffer')
     map('n', '<leader>gR', gs.reset_buffer, 'Reset whole buffer')
+    map('n', '<leader>gU', gs.reset_buffer_index, 'Unstage whole buffer')
 
-    -- Inspect without leaving the file: the diff inline, who wrote the line, or a full diff split.
+    -- Inspect without leaving the file: the diff inline or in a popup, who wrote the line or every
+    -- line, or a full diff split against the index (gd) or the last commit (gD).
     map('n', '<leader>gp', gs.preview_hunk_inline, 'Preview hunk inline')
+    map('n', '<leader>gP', gs.preview_hunk, 'Preview hunk in a popup')
     map('n', '<leader>gb', function() gs.blame_line({ full = true }) end, 'Blame line')
-    map('n', '<leader>gd', gs.diffthis, 'Diff this file')
+    map('n', '<leader>ga', gs.blame, 'Annotate: blame every line in a split')
+    map('n', '<leader>gd', gs.diffthis, 'Diff this file against the index')
+    map('n', '<leader>gD', function() gs.diffthis('~') end, 'Diff this file against the last commit')
+
+    -- Changes as a list: this buffer's hunks, or every hunk in the repository, in the quickfix list.
+    map('n', '<leader>gq', gs.setqflist, 'Hunks of this file to quickfix')
+    map('n', '<leader>gQ', function() gs.setqflist('all') end, 'Hunks of the repo to quickfix')
+
+    -- Revisions: a commit hash under the cursor is used as is; otherwise prompt, pre-filled.
+    local function with_rev(default, run)
+      local word = vim.fn.expand('<cword>')
+      if #word >= 7 and #word <= 40 and word:match('^%x+$') and word:match('%a') then return run(word) end
+      vim.ui.input({ prompt = 'Revision: ', default = default }, function(rev)
+        if rev and rev ~= '' then run(rev) end
+      end)
+    end
+    map('n', '<leader>go', function() with_rev('HEAD', gs.show_commit) end, 'Open a commit')
+    map('n', '<leader>gv', function() with_rev('HEAD~', gs.show) end, 'This file at a revision')
+    map('n', '<leader>gc', function() with_rev('HEAD~', gs.change_base) end, 'Compare signs against a revision')
+    map('n', '<leader>gC', function() gs.reset_base() end, 'Compare signs against the index again')
+
+    -- Display toggles, beside the other UI toggles. These are global: they apply to every git buffer.
     map('n', '<leader>ub', gs.toggle_current_line_blame, 'Toggle inline blame')
+    map('n', '<leader>uW', gs.toggle_word_diff, 'Toggle word diff')
+    map('n', '<leader>uL', gs.toggle_linehl, 'Toggle changed-line backgrounds')
+    map('n', '<leader>uN', gs.toggle_numhl, 'Toggle changed-line numbers')
+    map('n', '<leader>uG', gs.toggle_signs, 'Toggle git signs')
+    map('n', '<leader>uD', gs.toggle_deleted, 'Toggle removed lines in place (deprecated upstream)')
 
     -- Hunk as a textobject, so dih discards a change and vih selects one.
     map({ 'o', 'x' }, 'ih', gs.select_hunk, 'Select hunk')

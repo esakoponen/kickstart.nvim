@@ -288,9 +288,18 @@ appear in an untracked file or a scratch buffer:
 | Key | Action |
 |---|---|
 | `<leader>gs` / `<leader>gr` | stage / discard the hunk (visual: exactly the selection) |
-| `<leader>gS` / `<leader>gR` | stage / discard the whole buffer |
-| `<leader>gp` / `<leader>gb` | preview hunk inline / blame this line |
-| `<leader>gd` | diff this file in a split |
+| `<leader>gS` / `<leader>gR` / `<leader>gU` | stage / discard / unstage the whole buffer |
+| `<leader>gp` / `<leader>gP` | preview the hunk inline / in a popup |
+| `<leader>gb` / `<leader>ga` | blame this line / blame every line, in a split (**a**nnotate) |
+| `<leader>gd` / `<leader>gD` | diff this file in a split, against the index / the last commit |
+| `<leader>gq` / `<leader>gQ` | hunks of this file / of the whole repo into the quickfix list |
+| `<leader>go` | open a commit: message and full diff |
+| `<leader>gv` | this file as it was in a revision |
+| `<leader>gc` / `<leader>gC` | compare the signs against a revision / against the index again |
+
+`<leader>go`, `<leader>gv` and `<leader>gc` take a revision. A commit hash under the cursor is used
+as it is; otherwise they prompt, pre-filled with `HEAD` (`go`) or `HEAD~` (`gv`, `gc`). In the
+`<leader>ga` split, `s` shows the line's commit, `r` blames again at it, `Enter` lists its keys.
 
 `<leader>gs` toggles: run it on a staged hunk to unstage. Note `<leader>gd` is git **d**iff, while
 `grd` is **g**o to definition — different `d`, different prefix.
@@ -422,10 +431,16 @@ from friendly-snippets through Neovim's own `vim.snippet`; there is no separate 
 | `<leader>uw` | trailing-whitespace marking, the pink blocks (**on** by default) |
 | `<leader>ul` | all invisible characters — tabs, trailing dots, nbsp (off by default, this window) |
 | `<leader>uf` | format on save (off by default, session only) |
-| `<leader>uh` / `<leader>ub` | inlay hints (this buffer only) / inline git blame |
+| `<leader>uh` | inlay hints (this buffer only) |
+| `<leader>ub` | inline git blame on the cursor line, after a second's pause |
+| `<leader>uW` / `<leader>uL` / `<leader>uN` | git: word diff / changed-line backgrounds / changed-line numbers |
+| `<leader>uG` / `<leader>uD` | git: signs on and off / removed lines shown in place |
 | `<leader>uu` | undo tree: every earlier state, including undone branches; moving the cursor in it restores that state |
 | `<leader>Ss` / `<leader>Sl` / `<leader>Sf` | restore session: this directory / last / pick |
 | `<leader>Sd` | do not save the session on exit |
+
+The git toggles apply to every file git tracks, not only the current one, and exist only in such
+files. `<leader>uD` uses a gitsigns option marked deprecated upstream; it still works.
 
 `uw` and `ul` overlap but are not the same: **`uw`** marks only trailing whitespace, in pink, and is
 on; **`ul`** reveals every invisible character including tabs and non-breaking spaces, and is off.
