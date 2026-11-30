@@ -615,8 +615,9 @@ require('gitsigns').setup({
         if rev and rev ~= '' then run(rev) end
       end)
     end
-    map('n', '<leader>go', function() with_rev('HEAD', gs.show_commit) end, 'Open a commit')
-    map('n', '<leader>gv', function() with_rev('HEAD~', gs.show) end, 'This file at a revision')
+    -- show(<rev>) opens the commit itself; show(<rev>:%) opens this file as it was at <rev>.
+    map('n', '<leader>go', function() with_rev('HEAD', gs.show) end, 'Open a commit')
+    map('n', '<leader>gv', function() with_rev('HEAD~', function(rev) gs.show(rev .. ':%') end) end, 'This file at a revision')
     map('n', '<leader>gc', function() with_rev('HEAD~', gs.change_base) end, 'Compare signs against a revision')
     map('n', '<leader>gC', function() gs.reset_base() end, 'Compare signs against the index again')
 

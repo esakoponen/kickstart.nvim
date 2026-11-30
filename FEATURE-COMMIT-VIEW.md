@@ -78,18 +78,21 @@ unless the questions below say otherwise.
 
 | Tool | What it shows | Notes |
 |---|---|---|
-| **gitsigns** `:Gitsigns show_commit <hash> [vsplit\|tabnew]` (installed) | `git show` in a buffer: header, message and the full unified diff. Its own keys (Enter on a diff line opens that file's version at that line, Enter on the `parent` line moves to the parent commit, `<C-o>` / `<C-i>` go back and forward) sit behind the experimental `_commit_maps` option, which is off by default and not set here. Without it the buffer is plain text. | Closest to the goal with no new code. One commit only; no file list at the top and no folding per file. |
+| **gitsigns** diff panel `:Gitsigns diff --commit <hash>` (installed, new in autumn 2026) | A tab with the commit's hash and summary above a tree of its changed files, with diffstats, beside the selected file's diff. `Enter` on the summary shows the full message; `äf` / `öf` step to the next / previous file; `gu` switches between a side-by-side and a unified diff with removed lines inline (`--diff=unified` starts there). `:Gitsigns diff main...HEAD` shows a whole branch against its merge base. `D` in the `<leader>ga` blame split opens the line's commit here. | **Closest to the goal with no new code**: a file list, file-by-file walking and a unified diff, from the installed plugin. No key yet. The message is one `Enter` away rather than at the top. Tested headless on Linux. |
+| **gitsigns** `:Gitsigns show <hash>` (installed, `<leader>go`) | `git show` in a buffer: header, message and the full unified diff. Its own keys (Enter on a diff line opens that file's version at that line, Enter on the `parent` line moves to the parent commit, `<C-o>` / `<C-i>` go back and forward) sit behind the experimental `_commit_maps` option, which is off by default and not set here. Without it the buffer is plain text. | One commit as text; no file list at the top and no folding per file. Before October 2026 this was `:Gitsigns show_commit`. |
 | **fzf-lua** `git_commits` preview (installed, `<leader>gl`) | Each commit's `git show` in the preview pane while browsing the log. | Preview only; you cannot move into it. |
 | `git show` in a scratch buffer (built in) | `:new`, read in `git show <hash>`, `filetype=git`: diff highlighting comes for free. | Jumping into files and folding would be a few lines of Lua each. |
 | **nvim.difftool** (built into Neovim 0.12 and later, `:packadd nvim.difftool`) | `:DiffTool {left} {right}` shows a side-by-side directory diff and puts the changed files in the quickfix list. Configured as git's difftool, `git difftool -d <hash>^!` shows a whole commit. | Started from the shell by git, not from a running Neovim. |
 | **lazygit** or **tig** in a floating terminal (both installed in WSL) | The real tools: for example `tig show <hash>`, `tig main..HEAD` for a branch's commits, or lazygit's log and commit panels. | Nothing to build or install in Neovim: a float like `<leader>t` running the command. lazygit.nvim and snacks.nvim offer ready-made wrappers. |
 | **vim-fugitive** | `:Gedit <hash>` opens the commit as a buffer listing the changed files; `=` expands a file's diff in place; Enter opens it. | The closest to tig inside an ordinary buffer. Vimscript, mature, a large new plugin. |
 | **neogit** | A Magit-style git interface. Enter on a log entry opens a commit view in a vertical split. | Actively developed (commits in 2026); needs plenary.nvim; a whole git UI, more than this feature asks for. |
-| **diffview.nvim** | A file panel beside side-by-side diffs: `:DiffviewOpen <hash>^!` for a commit, `:DiffviewOpen main...HEAD` for a whole branch, plus `:DiffviewFileHistory`. | The original has had no update since June 2024; a maintained fork exists (dlyongemallo/diffview.nvim). |
+| **diffview.nvim** | A file panel beside side-by-side diffs: `:DiffviewOpen <hash>^!` for a commit, `:DiffviewOpen main...HEAD` for a whole branch, plus `:DiffviewFileHistory`. | The original has had no update since June 2024; the maintained fork is dlyongemallo/diffview-plus.nvim. gitsigns' diff panel now covers the same ground with the installed plugin. |
 | **codediff.nvim** (formerly vscode-diff.nvim) | VS Code-style side-by-side diffs with character-level highlights, a file explorer panel, `:CodeDiff <rev>` and `:CodeDiff history`. | Downloads a prebuilt C binary for its diff algorithm; needs nui.nvim. |
 
-**Takeaway:** `:Gitsigns show_commit` already shows a whole commit in a buffer. What is missing compared
-with tig is the file list at the top, moving between files, and folding.
+**Takeaway:** gitsigns' diff panel, installed and updated in autumn 2026, already gives a commit's
+file list, moving between files and a unified diff; `:Gitsigns show` gives the commit as text. What
+is missing compared with tig is a key to open the panel, the full message at the top rather than one
+`Enter` away, and one key that steps through hunks and continues into the next file.
 
 ## Further design questions
 
@@ -97,14 +100,16 @@ with tig is the file list at the top, moving between files, and folding.
    - A Neovim buffer can be searched, can use this config's keys, and can share code with the other
      two features.
    - lazygit or tig in a float gives every feature at once, with nothing to build.
-2. **Building on gitsigns `show_commit`, or our own `git show` buffer?** gitsigns needs only a key,
-   plus `_commit_maps = true` in its setup for the in-buffer keys (an experimental option);
-   our own buffer could add the file list (`git show --stat`) and per-file folding.
+2. **Building on gitsigns' diff panel, its `show` buffer, or our own `git show` buffer?** The
+   panel needs only a key. The `show` buffer needs a key plus `_commit_maps = true` in gitsigns'
+   setup for its in-buffer keys (an experimental option). Our own buffer could add the file list
+   (`git show --stat`) and per-file folding, which the panel already has in its own way.
 3. **Layout.** One buffer, as tig does; a file panel plus a diff pane, as diffview does; or a tab per
    commit?
 4. **Keys inside the view.** Next and previous file, next and previous hunk, open the file, back to the
    parent commit, `q` to close. With the `ö` / `ä` convention, which bracket letters are free?
-   `äh` / `öh` (hunks) and `äc` / `öc` (diff changes) already exist.
+   `äh` / `öh` (hunks), `äc` / `öc` (diff changes) and, in gitsigns' diff panel, `äf` / `öf`
+   (files) already exist.
 5. **Folding.** One fold per file, using a fold expression on `diff --git` lines?
 6. **Syntax inside hunks.** The treesitter `diff` parser colours the diff's structure (headers, added
    and removed lines), not the code in its own language. Is language highlighting inside hunks worth
@@ -112,8 +117,8 @@ with tig is the file list at the top, moving between files, and folding.
 7. **One entry point shared with [FEATURE-COMMIT-FILES.md](FEATURE-COMMIT-FILES.md).** One commit
    picker with two actions.
 8. **Merge commits.** `git show --first-parent`, or `-m` for a diff against each parent?
-9. **Size in `init.lua`.** A key for gitsigns' `show_commit` or for a terminal float is about 5
-   lines; our own view with a file list and folding is roughly 40.
+9. **Size in `init.lua`.** A key for gitsigns' diff panel, its `show` or a terminal float is about
+   5 lines; our own view with a file list and folding is roughly 40.
 10. **Windows.** Check that lazygit and tig are available there if the embedded-terminal route is
     chosen; Windows is the secondary platform.
 
@@ -130,8 +135,10 @@ with tig is the file list at the top, moving between files, and folding.
 
 ## Sources
 
-- gitsigns' `show_commit` behaviour was read from the installed source
-  (`lua/gitsigns/actions/show_commit.lua`); nvim.difftool from Neovim's `:help difftool`.
+- gitsigns' diff panel and `show` were read from its `doc/gitsigns.txt` and source at commit
+  `1e9d0fb` (2026-10-29), as installed on Linux, and the panel was tested headless there; the
+  commit buffer's keys from `lua/gitsigns/actions/show_commit.lua`. nvim.difftool from Neovim's
+  `:help difftool`.
 - [neogit (NeogitOrg/neogit)](https://github.com/NeogitOrg/neogit)
 - [diffview.nvim maintained fork (dlyongemallo)](https://www.libhunt.com/r/dlyongemallo/diffview.nvim)
 - [codediff.nvim on dotfyle](https://dotfyle.com/plugins/esmuellert/codediff.nvim) and

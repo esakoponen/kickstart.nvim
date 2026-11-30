@@ -73,8 +73,9 @@ longer exist in the file, so at most they can be marked where they used to be.
 |---|---|---|
 | **fzf-lua** `git_commits`, `ctrl-d` (installed, `<leader>gl`) | `ctrl-d` on a commit lists the files it changed (`git diff --name-only <hash>~ <hash>`) with a diff preview. `ctrl-d` on a file then lists that file's hunks. Enter opens the working copy. | No highlights once the file is open. The commit has to be found in the log; a hash cannot be typed. Enter on a commit (not `ctrl-d`) runs `git checkout`. |
 | **fzf-lua** `git_diff` / `git_hunks` (installed, no key) | `:FzfLua git_diff ref=<hash> ref1=<hash>~` gives the same file list for any hash. `:FzfLua git_diff ref=main` lists every file that differs from `main`, uncommitted work included. | Same as above. Compares with `main` as it is now, not with the point where the branch left it. |
-| **gitsigns** (installed) | `:Gitsigns change_base <hash>~` marks every line that differs from the commit's parent. `:Gitsigns show <hash>` opens the file as it was in the commit. `:Gitsigns diffthis <hash>~` opens a split diff. | `change_base` also marks everything changed *after* the commit, and replaces the normal base until reset. |
-| **gitsigns** with a branch as the base (installed) | `:Gitsigns change_base main true` makes every open file mark what differs from `main`. `äh` / `öh` then step through those changes and `<leader>gp` previews each one. `:Gitsigns reset_base true` undoes it. | Already a branch review with no new code, one file at a time. No list of the changed files; `main` as it is now, not the merge base. |
+| **gitsigns**, one file (installed) | `:Gitsigns show <hash>:%` (`<leader>gv`) opens the file as it was in the commit. In that buffer, `:Gitsigns change_base <hash>~` (`<leader>gc`) marks exactly the commit's lines, and `diffthis` with `unified = true` adds its removed lines inline. Tested headless on Linux; see [GIT-IN-NEOVIM.md](GIT-IN-NEOVIM.md). | No list of the changed files, and three steps without a single key. On the working copy instead, `change_base` also marks everything changed *after* the commit. |
+| **gitsigns** diff panel (installed, new in autumn 2026) | `:Gitsigns diff --commit <hash>` lists the commit's files in a tree with diffstats and opens each one's diff, side by side or unified (`gu`, or `--diff=unified`); `äf` / `öf` step from file to file. `:Gitsigns diff main...HEAD` does the same for a branch against its merge base. | A diff view in its own tab, not your file with highlights. No key yet. |
+| **gitsigns** with a branch as the base (installed) | `:Gitsigns change_base main true` makes every open file mark what differs from `main`. `äh` / `öh` then step through those changes and `<leader>gp` previews each one. `:Gitsigns reset_base true` undoes it. | Already a branch review with no new code, one file at a time. No list of the changed files (the diff panel above has one); `main` as it is now, not the merge base. |
 | **`vim.text.diff()`** (built into Neovim) | Returns the changed line ranges between two texts (`result_type = 'indices'`). | A building block, no UI. |
 | **`git blame --porcelain`** (already used by this config's merge view) | Tells which commit last changed each line of the working copy. | A building block: highlight the lines whose commit is the hash. |
 | **mini.diff** (in mini.nvim, not enabled) | `MiniDiff.set_ref_text()` shows a diff overlay against any reference text. | Would run alongside gitsigns, which already owns change signs. |
@@ -82,15 +83,16 @@ longer exist in the file, so at most they can be marked where they used to be.
 | **diffview.nvim** | `:DiffviewOpen <hash>^!` shows a file panel and side-by-side diffs. | A new plugin, and a diff view rather than highlights. The original has had no update since June 2024; a maintained fork exists (dlyongemallo/diffview.nvim). |
 | **git** itself | `git show --stat <hash>`, `git diff-tree -r --name-status <hash>`. | Text output only. |
 
-**Takeaway:** fzf-lua already produces the file list, and gitsigns can already mark a branch's
-changes. The missing pieces are highlights for exactly one commit (or range) once a file is open, and
-one key that walks through every change across files.
+**Takeaway:** fzf-lua and gitsigns' diff panel already produce the file list, and gitsigns can
+already mark exactly one commit's lines in the file as it was in that commit, removed lines
+included. The missing pieces are one key that does this for a hash, highlights on your working copy
+rather than the old version, and one key that walks through every change across files.
 
 ## Further design questions
 
 1. **Entry points and keys.** A new action in the `<leader>gl` picker, a command such as
    `:CommitFiles <hash>`, and a key that prompts for a hash with the word under the cursor as the
-   default. `<leader>gc` is free.
+   default. `<leader>gc` is now taken (gitsigns `change_base`); `<leader>gf` ("files") is free.
 2. **Picker.** Reuse fzf-lua's `git_diff` with a custom Enter action, or a small `fzf_exec` list of
    our own?
 3. **Finding the lines.**
@@ -98,7 +100,7 @@ one key that walks through every change across files.
    - Or run `vim.text.diff()` on the two versions of the file.
    - Or, for the working copy, use `git blame` and keep the lines whose commit is the hash.
 4. **Drawing them.** Our own extmark namespace with a line highlight, as the merge view already does,
-   or gitsigns `change_base`, or mini.diff?
+   or gitsigns `change_base` with its unified `diffthis` for removed lines, or mini.diff?
 5. **Stepping through them.** The location list (`äl` / `öl`), or a buffer-local pair? `äh` / `öh`
    already step through gitsigns hunks, so reusing them would clash.
 6. **Clearing them.** A buffer-local key, or cleared automatically when another commit is picked.
