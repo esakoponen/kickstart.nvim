@@ -1,0 +1,318 @@
+# Git in Neovim: blame for every line, and one commit's changes
+
+Git tools and plugins for Neovim, weighed against two requirements. For each tool: what it is, how
+it covers each requirement, and whether it fits this configuration.
+
+**Status:** analysis only. Nothing is installed or changed. Researched on 2026-11-30 from each
+project's README, `doc/*.txt` and source. The installed gitsigns and mini.diff were tested headless
+against this repository. Colours are each plugin's defaults; whether to change them waits until the
+tools have been tried as they are.
+
+## What is installed
+
+| Tool             | State                              | Used for                                                                                                                             |
+| ---------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| gitsigns.nvim    | installed, enabled                 | change signs, hunk stage/reset/preview, `<leader>gb` blame line, `<leader>ub` inline blame, `:Gitsigns blame`                        |
+| fzf-lua          | installed, enabled                 | git pickers: `<leader>gg` status, `<leader>gl` / `<leader>gL` log (repo / file), `<leader>gB` branches; `:FzfLua git_blame` (no key) |
+| mini.nvim        | installed, git modules not enabled | holds mini.diff and mini.git; `init.lua` sets up only its ai, surround, statusline and pairs modules                                 |
+| Merge-view blame | own code in `init.lua`             | not a plugin: hash and author on conflicting lines in `git mergetool`'s LOCAL and REMOTE panes                                       |
+| lazygit          | on the system                      | terminal program (Chocolatey and WinGet on Windows; also in WSL); no wrapper or key in `init.lua`                                    |
+| tig              | on the system                      | terminal program (comes with Git for Windows; also in WSL); no wrapper or key in `init.lua`                                          |
+
+Everything else below is **not installed**: blame.nvim, diffview-plus.nvim, vim-fugitive,
+agitator.nvim, git.nvim, git-blame.nvim, gitlineage.nvim, neogit, lazygit.nvim and snacks.nvim.
+
+## Requirements
+
+**A. Blame for every line, toggled per buffer.** One key shows, for every line of the open file,
+who last changed it. The point is to see at a glance whether a line is mine or somebody else's, and
+who wrote each one. The ideal layout keeps the relative line numbers and adds a column next to them
+with the commit's 8-character hash.
+
+**B. One commit's changes, highlighted in the file.** Given a commit hash, one toggle shows how that
+commit changed the file. Added and changed lines are green, removed lines red. `+`, `-` and `~`
+appear in the sign or status column.
+
+### Author or committer?
+
+Every commit records two people. The _author_ wrote the change. The _committer_ last applied it,
+for example by rebasing, cherry-picking or merging a patch from someone else. They are usually the
+same person. Blame ranks lines by author, and every tool below shows the author by default. "Who
+changed this line?" is therefore the author. The committer differs only after history has been
+rewritten or patches applied. Of the tools below, only tig, blame.nvim and git-blame.nvim can show
+the committer as well.
+
+## Verdict
+
+| Tool               | Installed     | Kind              | A: blame for every line                       | B: one commit in the file                 | Verdict                          |
+| ------------------ | ------------- | ----------------- | --------------------------------------------- | ----------------------------------------- | -------------------------------- |
+| gitsigns.nvim      | enabled       | Lua plugin        | `:Gitsigns blame` split; "You" on cursor line | yes, tested: `show`, `change_base <sha>~` | use first: both, no new plugin   |
+| mini.diff          | not enabled   | mini.nvim module  | —                                             | yes, tested: ref text `<sha>~`, overlay   | fallback for B; beside gitsigns  |
+| blame.nvim         | no            | Lua plugin        | every line, right edge; can mark yours        | —                                         | try for A if split not enough    |
+| diffview-plus.nvim | no            | Lua plugin        | —                                             | own tab: `diff1_inline`, `<sha>^!`        | whole-commit review              |
+| vim-fugitive       | no            | Vim script plugin | `:Git blame` split                            | two-window diff only                      | full git UI; overlaps gitsigns   |
+| agitator.nvim      | no            | Lua plugin        | sidebar: date and author, no email            | — (time machine marks no lines)           | not needed                       |
+| git.nvim           | no            | Lua plugin        | `:GitBlame` split                             | two-window diff                           | not needed; Windows caveat       |
+| git-blame.nvim     | no            | Lua plugin        | cursor line only                              | —                                         | not needed: `<leader>ub` does it |
+| gitlineage.nvim    | no            | Lua plugin        | — (line history, `git log -L`)                | —                                         | not needed                       |
+| neogit             | no            | Lua plugin        | — (no blame view, issue #1445)                | via diffview only                         | not needed                       |
+| mini.git           | not enabled   | mini.nvim module  | `:vert Git blame -- %`, raw split             | —                                         | not needed                       |
+| lazygit            | on the system | terminal UI       | — (no blame action)                           | own panes only                            | not for A or B                   |
+| tig                | on the system | terminal UI       | `tig blame`, author + committer               | `tig show <sha>`, outside Neovim          | not for A or B                   |
+
+"—" means the tool does not do it. blame.nvim is FabijanZulj's, git.nvim dinhhuy258's,
+git-blame.nvim f-person's; diffview-plus.nvim is a maintained fork of diffview.nvim. The lazygit
+wrappers (lazygit.nvim, snacks.nvim) are not installed. Each tool's section below has the details.
+
+**No tool puts blame in the number or status column**, which is the ideal layout for A. A search
+of GitHub and the web found none. statuscol.nvim accepts custom segments but ships
+no blame segment. That layout would have to be written: about 25 lines in `init.lua`, sketched
+under [A in a column of its own](#a-in-a-column-of-its-own).
+
+## What the installed plugins already do
+
+### A with gitsigns
+
+| How                   | Shows                                                                                         | Keys                                                                        |
+| --------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `:Gitsigns blame`     | split to the left, scroll-bound: hash, author, date per line, coloured per commit, age stripe | `s` shows the commit, `S` in a tab, `r` reblames at it; `Enter` lists these |
+| `<leader>ub` (mapped) | author, relative date and summary at the end of the cursor line only; your lines say "You"    | toggle on and off                                                           |
+| `<leader>gb` (mapped) | the full commit behind the cursor line, in a float                                            | —                                                                           |
+
+"You" means the author matches `git config user.name`.
+
+The split answers "who wrote each line": scroll and read. "Mine or not" takes reading names, since
+the split does not mark your own lines. `<leader>ub` does mark them, but one line at a time.
+
+### B with gitsigns (tested)
+
+```vim
+:Gitsigns show 80f56f4             " opens the file as it was in 80f56f4
+:Gitsigns change_base 80f56f4~     " in that buffer: diff against the commit's parent
+```
+
+In that buffer the sign column marks exactly the commit's changes, with the `+ ~ _ ‾` signs
+configured in `init.lua`. `äh` / `öh` step between them and `<leader>gp` previews each one inline,
+with the removed lines in red.
+
+Tested on `80f56f4` ("load cfilter at startup") in `init.lua`: gitsigns reported one added hunk of
+3 lines, which is the whole commit. `change_base 80f56f4~` on the **working file** instead also
+marked a later commit's change (`aae7c6d`). The base must be applied to the file as it was at the
+commit, not to today's file.
+
+To show the whole commit at once, not hunk by hunk:
+
+| Command                      | Effect                                                           | Default highlight                                                               |
+| ---------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `:Gitsigns toggle_linehl`    | background on added and changed lines                            | `GitSignsAddLn` / `GitSignsChangeLn`, linked to the colourscheme's diff colours |
+| `:Gitsigns toggle_word_diff` | highlights the changed words inside changed lines                | gitsigns' own                                                                   |
+| `:Gitsigns toggle_deleted`   | removed lines as virtual lines, in place (deprecated, see below) | `GitSignsDeleteVirtLn`                                                          |
+
+`toggle_deleted` and its option `show_deleted` are marked **deprecated** in the installed version.
+The code still works, but it may be removed. Its replacement, `preview_hunk_inline`, works one hunk
+at a time.
+
+Two limits:
+
+- These toggles are **global**. They apply to every buffer gitsigns has attached, not only the
+  commit's buffer.
+- `change_base` and the toggles are commands, not a single key. A key that takes a hash (from the
+  cursor, a prompt or a picker) and runs them would be about 10 lines in `init.lua`.
+
+### B with mini.diff (tested)
+
+mini.diff is part of mini.nvim, which is installed, but not enabled. It can compare any buffer with
+any reference text:
+
+1. Load `git show <sha>:<path>` into a scratch buffer.
+2. Give that buffer `vim.b.minidiff_config = { source = MiniDiff.gen_source.none() }`.
+3. Set the reference: `MiniDiff.set_ref_text(0, <output of git show <sha>~:<path>>)`.
+4. `MiniDiff.toggle_overlay(0)`.
+
+Tested on the same commit: one added hunk of 3 lines. The overlay colours added lines
+(`MiniDiffOverAdd`) and shows removed lines as virtual lines (`MiniDiffOverDelete`). Changed lines
+of equal length get a word diff beside the old line. Signs are configurable, for example
+`{ add = '+', change = '~', delete = '-' }`. Unlike gitsigns' toggles, the overlay is per buffer and
+not deprecated. The catch is that mini.diff would run beside gitsigns, which already owns change
+signs. That is two plugins drawing signs, so it should be limited to the commit buffer.
+
+## The other tools
+
+### blame.nvim (FabijanZulj)
+
+https://github.com/FabijanZulj/blame.nvim · Lua, no dependencies, last commit 2026-02-12.
+
+`:BlameToggle [window|virtual]` toggles blame for the current buffer.
+
+- **`window`**: a scroll-bound split to the left. Lines from the same commit share a colour.
+- **`virtual`**: blame text on **every line of the buffer**, right-aligned at the window's edge. With
+  `virtual_style = "float"` it sits closer to the code. This is the only tool that shows blame for
+  the whole file inside the file's own window.
+- **Format**: the default shows hash, date and author. A `format_fn` receives the full porcelain
+  record, including `author_email` and `committer`. Comparing `author_email` with your
+  `git config user.email` and choosing a highlight would mark your own lines, but you would have to
+  write that function.
+- Also: `<TAB>` / `<BS>` blame again at the line's commit and back, `i` commit info, `<CR>` show the
+  commit, `y` copy the hash.
+
+The closest fit for A. The right edge is not the number column, but it needs no split.
+
+### diffview-plus.nvim
+
+https://github.com/dlyongemallo/diffview-plus.nvim · Lua, Neovim 0.10+, last commit 2026-11-29. A
+maintained fork of sindrets/diffview.nvim, which has had no commit since June 2024.
+
+- `:DiffviewOpen <sha>^!` shows exactly one commit: a file panel beside its diffs.
+  `:DiffviewFileHistory %` lists the current file's commits, each diffed against its parent.
+- The fork's **`diff1_inline`** layout shows each file in one window. Removed lines are virtual
+  lines, and added and changed lines get `DiffAdd` / `DiffChange` backgrounds with word-level
+  highlights. That matches B's colours.
+- It opens in its own tab, not in your buffer. The inline view's source sets no sign text, so the
+  `+ - ~` marks are probably missing (not confirmed).
+
+Worth its own evaluation for walking through a whole commit or branch. That is
+[FEATURE-COMMIT-VIEW.md](FEATURE-COMMIT-VIEW.md)'s problem rather than this one.
+
+### vim-fugitive
+
+https://github.com/tpope/vim-fugitive · Vim script, no dependencies, last commit 2026-03-07.
+
+- `:Git blame [flags]` opens a scroll-bound split with git blame's own columns: hash, author and
+  date. Flags such as `-w -C -M` pass through. `A` / `C` / `D` resize the split to the end of the
+  author, commit or date column. `<CR>` opens the commit, and `-` blames again at that commit.
+- One commit as a diff takes two windows: open the file at the commit with `:Gedit <sha>:%`, then
+  run `:Gdiffsplit <sha>~`.
+
+The most complete git interface for Vim, but it overlaps gitsigns for A and only offers a two-window
+diff for B.
+
+### agitator.nvim
+
+https://github.com/emmanueltouzery/agitator.nvim · Lua, last commit 2026-07-09.
+
+- `git_blame_toggle()` opens a blame sidebar showing date and author, coloured per commit. Its
+  formatter receives only the author's name, summary and date, with no email, so it cannot tell your
+  lines from others' reliably.
+- `git_time_machine()` steps through past versions of the file in a read-only window, but marks no
+  changed lines.
+
+### git.nvim
+
+Two plugins share the name:
+
+- **dinhhuy258/git.nvim** (https://github.com/dinhhuy258/git.nvim, last commit 2026-03-08) is a
+  small fugitive clone in Lua. `:GitBlame` opens a split with git blame's raw output, colouring
+  hashes per commit, and `<CR>` opens the commit. `:GitDiff [rev]` is a two-window diff. The README
+  warns that "some features may not work on window".
+- **wsdjeg/git.nvim** (https://github.com/wsdjeg/git.nvim) needs job.nvim. `:Git blame` opens a
+  tab with blame on the left.
+
+Neither does more than gitsigns already does.
+
+### git-blame.nvim (f-person)
+
+https://github.com/f-person/git-blame.nvim · Lua, last commit 2025-11-05.
+
+Blame for the cursor line only, as virtual text. Its template can show `<committer>` as well as
+`<author>`. Otherwise it repeats `<leader>ub`.
+
+### gitlineage.nvim
+
+https://github.com/LionyxML/gitlineage.nvim · Lua, last commit 2026-02-14.
+
+Runs `git log -L` on the cursor line or a selection, and lists that range's history in a split.
+`]c` / `[c` step through the commits, and `<CR>` opens one in diffview. It answers "how did these
+lines evolve?", not A or B. mini.git's `show_at_cursor()` gives the same history without a new
+plugin.
+
+### neogit
+
+https://github.com/NeogitOrg/neogit · Lua, last commit 2026-11-30.
+
+A Magit-style git interface. It has no blame view: issue #1445 asks for one and points users to
+gitsigns, blame.nvim and fugitive. Commit diffs go through diffview.
+
+### mini.git
+
+Part of mini.nvim (installed, not enabled). `:vert Git blame -- %` puts git blame's raw output in a
+split, and the docs give an autocmd that aligns and scroll-binds it. It adds nothing that
+`:Gitsigns blame` lacks.
+
+### lazygit, lazygit.nvim and snacks.nvim
+
+- **lazygit** (https://github.com/jesseduffield/lazygit, Go) is a terminal UI for git, with
+  Windows builds. Its key list has no blame action, and commit diffs stay in its own panes.
+- **lazygit.nvim** (https://github.com/kdheepak/lazygit.nvim) and **snacks.nvim**'s `lazygit` open
+  it in a floating terminal. `Snacks.git.blame_line()` shows the cursor line's history in a float.
+
+Useful for staging, rebasing and browsing, as covered in
+[FEATURE-COMMIT-VIEW.md](FEATURE-COMMIT-VIEW.md). They do not help with A or B.
+
+### tig
+
+https://github.com/jonas/tig · C, ncurses, last commit 2026-11-11.
+
+- `tig blame <file>` shows a full-screen blame with configurable columns, **author and committer
+  both available**. `,` blames again at the parent commit.
+- `tig show <sha>` shows one commit's patch.
+
+Both run outside Neovim. On Windows, tig comes with Git for Windows.
+
+## A in a column of its own
+
+Nothing ready-made gives the layout described in A. It would be written as a window-local
+`'statuscolumn'`: signs, then the line numbers as now, then an 8-character hash.
+
+```
++  3 a1b2c3d4  local function foo()
+   2 a1b2c3d4    return bar
+  12 9f8e7d6c  end
+   1 ________    -- not yet committed
+```
+
+- **Data:** `git blame --porcelain --contents -` with the buffer's text, run asynchronously. Using
+  `--contents -` keeps unsaved edits from shifting hashes onto the wrong lines. The result is stored
+  per buffer, one hash per line, and refreshed on save.
+- **Mine or not:** the porcelain output includes `author-mail`. Hashes of lines whose author matches
+  `git config user.email` could use a different, existing highlight group, such as `Comment` for
+  your own lines and `Normal` for others'. That answers "mine or somebody else's" at a glance
+  without reading names.
+- **Who:** `<leader>gb` on a line already shows the full commit, including author and committer.
+- **Off:** restores the normal `'statuscolumn'`.
+- **Cost:** 9 columns of width while on, and about 25 lines in `init.lua`.
+
+## Recommendation
+
+1. **B:** use gitsigns, which is installed and tested. Next step: a key that takes a hash, opens
+   `:Gitsigns show <sha>` and sets `change_base <sha>~`. Try `toggle_linehl` and `toggle_deleted`
+   with their default colours. If the deprecated `toggle_deleted` or the global toggles get in the
+   way, switch the commit buffer to mini.diff's overlay instead.
+2. **A:** first use `:Gitsigns blame` and `<leader>ub` for a while. If reading names in a split is
+   too slow for "mine or not", try blame.nvim's `virtual` view, the only ready-made blame on every
+   line of the file's own window. If neither works, write the status-column version above, which is
+   the layout first asked for.
+3. Leave diffview-plus for [FEATURE-COMMIT-VIEW.md](FEATURE-COMMIT-VIEW.md). It solves the larger
+   problem of walking through whole commits.
+
+## Sources
+
+- gitsigns.nvim: the installed `doc/gitsigns.txt` and source (`lua/gitsigns/actions/blame.lua`,
+  `current_line_blame.lua`, `config.lua`), at commit `31d6fb2`. Tested headless with
+  `:Gitsigns show` and `change_base`.
+- mini.diff: [mini.nvim](https://github.com/nvim-mini/mini.nvim), `doc/mini-diff.txt`; tested headless
+  with `set_ref_text` and `toggle_overlay`.
+- [blame.nvim](https://github.com/FabijanZulj/blame.nvim)
+- [diffview-plus.nvim](https://github.com/dlyongemallo/diffview-plus.nvim),
+  [diffview.nvim](https://github.com/sindrets/diffview.nvim)
+- [vim-fugitive](https://github.com/tpope/vim-fugitive), `doc/fugitive.txt`
+- [agitator.nvim](https://github.com/emmanueltouzery/agitator.nvim)
+- [dinhhuy258/git.nvim](https://github.com/dinhhuy258/git.nvim),
+  [wsdjeg/git.nvim](https://github.com/wsdjeg/git.nvim)
+- [git-blame.nvim](https://github.com/f-person/git-blame.nvim)
+- [gitlineage.nvim](https://github.com/LionyxML/gitlineage.nvim)
+- [neogit](https://github.com/NeogitOrg/neogit), issue #1445
+- [lazygit](https://github.com/jesseduffield/lazygit),
+  [lazygit.nvim](https://github.com/kdheepak/lazygit.nvim),
+  [snacks.nvim](https://github.com/folke/snacks.nvim)
+- [tig](https://github.com/jonas/tig), `INSTALL.adoc`
+- [statuscol.nvim](https://github.com/luukvbaal/statuscol.nvim) (custom segments, no blame segment)

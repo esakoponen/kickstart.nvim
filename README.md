@@ -55,6 +55,7 @@ To update: `<leader>rp` (`:packupdate`) for plugins, `:MasonToolsUpdate` for Mas
 | [CODE-NAVIGATION.md](CODE-NAVIGATION.md) | moving through code and learning an unfamiliar codebase |
 | [OIL.md](OIL.md) | managing files with oil.nvim |
 | [PICKERS.md](PICKERS.md) | fzf-lua, the picker in use, compared with harpoon, fzf.vim and Telescope, with their keys side by side, and listing a commit's files from `<leader>gl` |
+| [GIT-IN-NEOVIM.md](GIT-IN-NEOVIM.md) | git plugins and tools compared for blaming every line of a file and highlighting one commit's changes in it |
 | [PLUGINS.md](PLUGINS.md) | each plugin, what it is for, and what was deliberately left out |
 | [LINUX-SETUP.md](LINUX-SETUP.md) | setting up WSL or Arch from scratch |
 | [INSTALLING-NEOVIM.md](INSTALLING-NEOVIM.md) | install methods for a Neovim nightly, and where each puts it |
