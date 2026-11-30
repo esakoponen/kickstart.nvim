@@ -112,18 +112,11 @@ shell, it uses the system's Python 3.12, which has none of them: `app/main.py` t
 errors, starting with `Import "fastapi" could not be resolved`. With the project's `.venv` (Python
 3.14, with every dependency) it shows none.
 
-Activate the virtualenv before starting Neovim:
-
-```sh
-cd ~/code/aalto-ai/aalto-ai-assistant-backend
-source .venv/bin/activate
-nvim
-```
-
-Or, in a Neovim that is already open:
+`init.lua` gives pyright the project's `.venv/bin/python` when the project root has one, so no
+activation is needed. A project whose virtualenv is elsewhere, in a Neovim that is already open:
 
 ```vim
-:LspPyrightSetPythonPath .venv/bin/python
+:LspPyrightSetPythonPath path/to/venv/bin/python
 ```
 
 ### Possible changes, not made

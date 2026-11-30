@@ -918,7 +918,16 @@ vim.api.nvim_create_autocmd('LspAttach', {
 ---@type table<string, vim.lsp.Config>
 local servers = {
   clangd = {},      -- C, C++
-  pyright = {},     -- Python
+  pyright = { -- Python
+    -- Use the project's own virtualenv (uv's .venv), so imports of its packages resolve
+    on_init = function(client)
+      local python = client.root_dir and (client.root_dir .. '/.venv/bin/python')
+      if python and vim.uv.fs_stat(python) then
+        client.settings = vim.tbl_deep_extend('force', client.settings or {}, { python = { pythonPath = python } })
+        client:notify('workspace/didChangeConfiguration', { settings = client.settings })
+      end
+    end,
+  },
   ruby_lsp = {},    -- Ruby, Ruby on Rails
   elixirls = {},    -- Elixir
   csharp_ls = {},   -- C#
