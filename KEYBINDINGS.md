@@ -423,7 +423,7 @@ from friendly-snippets through Neovim's own `vim.snippet`; there is no separate 
 
 | Key | Action |
 |---|---|
-| `<leader>t` | floating terminal, toggles; keeps running when hidden. PowerShell 7 on Windows, bash on Linux/WSL |
+| `<leader>t` | terminal in a split along the bottom, toggles; keeps running when hidden. PowerShell 7 on Windows, bash on Linux/WSL |
 | `<Esc><Esc>` (terminal) | leave terminal mode — then `<leader>t` hides the window |
 | `<leader>up` / `<leader>uP` | markdown preview in the browser: start / stop |
 | `<leader>uc` | change colorscheme (live preview, remembered across restarts) |

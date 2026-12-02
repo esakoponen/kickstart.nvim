@@ -133,7 +133,7 @@ block above the `LspAttach` autocmd in `init.lua`.
 - **No mini.move / mini.splitjoin / mini.bracketed** — enabled once and removed again. Each added
   mappings that are easy to forget you have, and leaving them out keeps everything under `ö`/`ä`
   coming from Neovim, gitsigns or treesitter alone. Each is one `setup()` call to restore.
-- **No terminal plugin** — `<leader>t` is a small floating terminal written in `init.lua`. It runs
+- **No terminal plugin** — `<leader>t` is a small bottom-split terminal written in `init.lua`. It runs
   bash on Linux and WSL, and PowerShell 7 on Windows, set through `'shell'` wherever `pwsh` is
   installed.
 - **No Erlang LSP on native Windows** — `erlang_ls` is unmaintained and `elp` ships no Windows

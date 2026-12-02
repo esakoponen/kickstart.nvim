@@ -194,8 +194,9 @@ vim.cmd.packadd('cfilter')
 -- or just use <C-\><C-n> to exit terminal mode
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
--- A floating shell on <leader>t. The buffer is kept between toggles, so hiding the window leaves
--- the shell running with its scrollback intact rather than starting a new one each time.
+-- A shell in a full-width split along the bottom on <leader>t, so the code stays visible above it.
+-- The buffer is kept between toggles, so hiding the window leaves the shell running with its
+-- scrollback intact rather than starting a new one each time.
 -- To dismiss it: <Esc><Esc> to leave terminal mode, then <leader>t.
 local terminal = { buf = nil, win = nil }
 local function toggle_terminal()
@@ -205,23 +206,21 @@ local function toggle_terminal()
     return
   end
   local reused = terminal.buf and vim.api.nvim_buf_is_valid(terminal.buf)
-  local width = math.floor(vim.o.columns * 0.8)
-  local height = math.floor(vim.o.lines * 0.8)
   terminal.win = vim.api.nvim_open_win(reused and terminal.buf or vim.api.nvim_create_buf(false, true), true, {
-    relative = 'editor',
-    width = width,
-    height = height,
-    row = math.floor((vim.o.lines - height) / 2),
-    col = math.floor((vim.o.columns - width) / 2),
-    style = 'minimal', -- no numbers or sign column inside the shell
+    split = 'below',
+    win = -1, -- -1: a split of the whole editor, not of the current window
+    height = math.floor(vim.o.lines * 0.3),
   })
+  local wo = vim.wo[terminal.win]
+  wo.winfixheight = true -- <C-w>= and new splits leave its height alone
+  wo.number, wo.relativenumber, wo.signcolumn = false, false, 'no' -- no gutter inside the shell
   if not reused then
     vim.cmd.terminal() -- runs 'shell': bash on Linux and WSL, PowerShell 7 on Windows (set above)
     terminal.buf = vim.api.nvim_get_current_buf()
   end
   vim.cmd.startinsert()
 end
-vim.keymap.set('n', '<leader>t', toggle_terminal, { desc = '[T]erminal (floating, toggles)' })
+vim.keymap.set('n', '<leader>t', toggle_terminal, { desc = '[T]erminal' })
 
 -- Disable arrow keys in normal mode
 vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
