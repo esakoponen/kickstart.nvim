@@ -161,6 +161,9 @@ all Neovim defaults, nothing is remapped.
 Deletes and yanks go to the **system clipboard** (the Windows one, under WSL too). `"0p` pastes the
 last *yank*, ignoring deletes.
 
+To replace several words with one you copied: `yiw` on it, then `ciw<C-r>0<Esc>` on the first
+target. `<C-r>0` inserts the last yank, and the whole change repeats with `.` on each next word.
+
 A faint vertical line marks where lines should end. It sits just past column 80 (the Unix/Linux
 convention), past 72 in commit messages and past 100 in Rust, which set their own limits. Why
 those numbers: [LINE-WIDTH.md](LINE-WIDTH.md).
@@ -236,6 +239,7 @@ Use with any operator: `d`, `c`, `y`, `v`. `a` = around (includes delimiters), `
 
 | Object | Selects | From |
 |---|---|---|
+| `iw` `iW` | word / WORD: a WORD runs to whitespace, so `iW` takes all of `my-word` or `user.name` (`aw` `aW` add the space after) | Neovim |
 | `aF` `iF` | whole function definition / its body | treesitter |
 | `aC` `iC` | class, module, struct | treesitter |
 | `ao` `io` | block: `if`, `case`, `for`, `while` | treesitter |
@@ -247,7 +251,9 @@ Use with any operator: `d`, `c`, `y`, `v`. `a` = around (includes delimiters), `
 | `a?` `i?` | prompts for custom delimiters | mini.ai |
 
 Surround: `sa` add (`saiw)` = wrap word in parens), `sd` delete (`sd'`), `sr` replace (`sr'"`),
-`sf`/`sF` find, `sh` highlight.
+`sf`/`sF` find, `sh` highlight. After `sa`, an opening bracket adds inner spaces (`saiw{` gives
+`{ word }`, `saiw}` gives `{word}`), `t` asks for a tag name (`saiwt` + `div` gives
+`<div>word</div>`) and `?` asks for the left and right sides separately.
 
 Plain `s` (substitute one character) is switched off so that `s` always waits for the surround key.
 `cl` does the same job.
@@ -438,6 +444,10 @@ from friendly-snippets through Neovim's own `vim.snippet`; there is no separate 
 | `<leader>uu` | undo tree: every earlier state, including undone branches; moving the cursor in it restores that state |
 | `<leader>Ss` / `<leader>Sl` / `<leader>Sf` | restore session: this directory / last / pick |
 | `<leader>Sd` | do not save the session on exit |
+
+`<C-j>` / `<C-k>` move between the code and the terminal. Moving into the terminal lands in
+normal mode, for scrolling and yanking its output; press `i` to type in the shell, and `<Esc><Esc>`
+before moving out again.
 
 The git toggles apply to every file git tracks, not only the current one, and exist only in such
 files. `<leader>uD` uses a gitsigns option marked deprecated upstream; it still works.

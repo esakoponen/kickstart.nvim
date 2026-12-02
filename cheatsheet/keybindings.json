@@ -206,12 +206,14 @@
     {
       "title": "Textobjects", "hint": "d c y v + a / i", "accent": "teal",
       "rows": [
+        {"keys": "iw / iW", "desc": "word / WORD, up to whitespace"},
         {"keys": "aF / iF", "desc": "function / its body"},
         {"keys": "aC / iC", "desc": "class, module, struct"},
         {"keys": "ao / io", "desc": "block: if, for, while"},
         {"keys": "af / aa", "desc": "function call / argument"},
         {"keys": "at / a)", "desc": "HTML tag / brackets, quotes"},
-        {"keys": "sa / sd / sr", "desc": "surround: add / delete / replace"}
+        {"keys": "sa / sd / sr", "desc": "surround: add / delete / replace"},
+        {"keys": "sa + t / ?", "desc": "surround with a tag / ask both sides"}
       ]
     },
     {
