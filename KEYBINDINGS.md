@@ -135,6 +135,21 @@ A count sets the size of the step; without one, the step is a single column or r
 They work in zen mode too, and the zen window re-centres on the next cursor move: `40<C-w>>` to
 see a wide table, `40<C-w><` to return to the 100-column window.
 
+### Between files: links, references and back
+
+These follow what the text points at, with no file picker. All but markdown's `gf` are Neovim's own.
+
+| Key | Action |
+|---|---|
+| `gf` | open the file named under the cursor. **In markdown**, follow the `[text](target)` link from anywhere in it: the file opens here, at its `#heading` if the link names one, and a web link opens in the browser |
+| `gx` | open the URL under the cursor in the browser; a local file opens in the system's default app |
+| `grd` / `grr` | go to the definition / list the references, in whatever file they are (LSP) |
+| `<C-o>` / `<C-i>` | back / forward through earlier positions, across files: the way back from `gf` and `grd` |
+| `<C-^>` | switch to the previous file, and press again to return |
+
+The loop: `gf` or `grd` to follow, read, `<C-o>` to come back. Plain `gf` cannot follow a markdown
+link on its own: it needs the cursor on the path, and fails on `FILE.md#heading`.
+
 ## Folds
 
 Folds follow the syntax tree, so a fold is a real function or block. Files open unfolded. These are

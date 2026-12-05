@@ -307,6 +307,45 @@ vim.api.nvim_create_autocmd('FileType', { pattern = 'markdown', callback = funct
   vim.opt_local.formatoptions:remove({ 't', 'c' })
 end })
 
+-- [[ Markdown: gf follows the [text](target) link under the cursor ]]
+-- Neovim's gf works only with the cursor on the path itself and fails on FILE.md#heading, and gx
+-- hands a local .md file to the system's default app. This gf takes the link from anywhere in it,
+-- opens the file here (relative to this file), jumps to its #heading, and sends web links to the
+-- browser as gx does. Off a link it is the ordinary gf. <C-o> comes back.
+local function slug(heading) -- GitHub's anchor rule: lowercase, drop punctuation, spaces to '-'
+  local kept = vim.tbl_filter(function(ch) -- charclass 2 is a word character, ä and ö included
+    return ch == ' ' or ch == '-' or vim.fn.charclass(ch) == 2
+  end, vim.fn.split(vim.fn.tolower(heading), '\\zs'))
+  return (table.concat(kept):gsub(' ', '-'))
+end
+local function follow_markdown_link()
+  local line, col = vim.api.nvim_get_current_line(), vim.api.nvim_win_get_cursor(0)[2] + 1
+  local target
+  for s, t, e in line:gmatch('()%[[^%]]*%]%(<?([^)%s>]+)>?[^)]*%)()') do
+    if col >= s and col < e then target = t break end
+  end
+  if not target then return vim.cmd('normal! gf') end
+  if target:match('^%a[%w+.-]*:') then return vim.ui.open(target) end -- https:, mailto: ...
+  local path, anchor = target:match('^([^#]*)#?(.*)$')
+  vim.cmd("normal! m'") -- so <C-o> returns here even when the link points into this file
+  if path ~= '' then
+    path = vim.uri_decode(path)
+    if not vim.startswith(path, '/') and not path:match('^%a:') then
+      path = vim.fs.joinpath(vim.fs.dirname(vim.api.nvim_buf_get_name(0)), path)
+    end
+    vim.cmd.edit(vim.fn.fnameescape(vim.fs.normalize(path)))
+  end
+  if anchor ~= '' then
+    for i, l in ipairs(vim.api.nvim_buf_get_lines(0, 0, -1, false)) do
+      local heading = l:match('^#+%s+(.-)%s*$')
+      if heading and slug(heading) == anchor:lower() then return vim.api.nvim_win_set_cursor(0, { i, 0 }) end
+    end
+  end
+end
+vim.api.nvim_create_autocmd('FileType', { pattern = 'markdown', callback = function(ev)
+  vim.keymap.set('n', 'gf', follow_markdown_link, { buffer = ev.buf, desc = 'Follow the link under the cursor' })
+end })
+
 -- Run build steps for plugins that need them after install/update.
 -- See `:help vim.pack-events`
 vim.api.nvim_create_autocmd('PackChanged', {

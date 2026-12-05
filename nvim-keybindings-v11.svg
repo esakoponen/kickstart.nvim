@@ -1,0 +1,959 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2400" viewBox="0 0 3840 2400">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0c1426"/><stop offset="1" stop-color="#070c18"/>
+  </linearGradient>
+  <radialGradient id="glowA" cx="0.12" cy="0.05" r="0.6">
+    <stop offset="0" stop-color="#1f4f9a" stop-opacity="0.42"/><stop offset="1" stop-color="#1f4f9a" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowB" cx="0.92" cy="0.95" r="0.55">
+    <stop offset="0" stop-color="#3a2f7a" stop-opacity="0.38"/><stop offset="1" stop-color="#3a2f7a" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="dots" width="48" height="48" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.6" fill="#8fb4ff" fill-opacity="0.07"/>
+  </pattern>
+  <style>
+    .key  { font-family: 'Cascadia Mono', Consolas, monospace; font-size: 24.3px; fill: #e0e8ff; }
+    .mod  { fill: #7dcfff; }
+    .desc { font-family: 'Segoe UI', sans-serif; font-size: 25.1px; fill: #aab4d8; }
+    .note { font-family: 'Segoe UI', sans-serif; font-style: italic; font-size: 20.2px; fill: #66739a; }
+    .sep  { font-family: 'Segoe UI', sans-serif; font-size: 21.1px; fill: #66739a; }
+    .head { font-family: 'Segoe UI Variable Display', 'Segoe UI', sans-serif; font-weight: 600; font-size: 30.8px; fill: #d5ddff; }
+    .sub  { font-family: 'Segoe UI', sans-serif; font-weight: 600; font-size: 17.8px; letter-spacing: 3px; }
+    .cap  { fill: #16233f; stroke: #2f4778; stroke-width: 1.5; }
+  </style>
+</defs>
+<rect width="3840" height="2400" fill="url(#bg)"/>
+<rect width="3840" height="2400" fill="url(#glowA)"/>
+<rect width="3840" height="2400" fill="url(#glowB)"/>
+<rect width="3840" height="2400" fill="url(#dots)"/>
+<rect x="40.0" y="40.0" width="736.0" height="354.8" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="40.0" y="59.8" width="6" height="26.4" rx="3" fill="#7dcfff"/>
+<text class="head" x="68.0" y="82.5">Basics</text>
+<text class="key" x="596.0" y="81.3" style="font-size:21.1px;fill:#7dcfff" xml:space="preserve">ö = [   ä = ]</text>
+<line x1="64.0" y1="99.9" x2="752.0" y2="99.9" stroke="#1a2847" stroke-width="2"/>
+<rect class="cap" x="64.0" y="115.3" width="36.2" height="35.6" rx="9"/>
+<path d="M76.4,132.5 V141.7 H87.8 V132.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="desc" x="232.7" y="141.5">leader is Space; pause for the menu</text>
+<rect class="cap" x="64.0" y="162.3" width="64.2" height="35.6" rx="9"/>
+<path d="M76.4,179.5 V188.7 H87.8 V179.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="90.5" y="188.2" style="font-size:24.3px" xml:space="preserve">sk</text>
+<text class="sep" x="140.3" y="187.4" text-anchor="middle">/</text>
+<rect class="cap" x="152.5" y="162.3" width="50.2" height="35.6" rx="9"/>
+<path d="M164.9,179.5 V188.7 H176.3 V179.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="179.0" y="188.2" style="font-size:24.3px" xml:space="preserve">?</text>
+<text class="desc" x="232.7" y="188.5">search all keys / this buffer's</text>
+<rect class="cap" x="64.0" y="209.3" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="73.7" y="235.2" style="font-size:24.3px" xml:space="preserve">ö</text>
+<text class="sep" x="109.6" y="234.4" text-anchor="middle">/</text>
+<rect class="cap" x="121.7" y="209.3" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="131.4" y="235.2" style="font-size:24.3px" xml:space="preserve">ä</text>
+<text class="desc" x="232.7" y="235.5">bracket prefix: press, wait, browse</text>
+<rect class="cap" x="64.0" y="256.3" width="50.2" height="35.6" rx="9"/>
+<text class="key" x="73.7" y="282.2" style="font-size:24.3px" xml:space="preserve">ö</text>
+<path d="M90.4,273.5 V282.7 H101.8 V273.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="sep" x="126.4" y="281.4" text-anchor="middle">/</text>
+<rect class="cap" x="138.5" y="256.3" width="50.2" height="35.6" rx="9"/>
+<text class="key" x="148.2" y="282.2" style="font-size:24.3px" xml:space="preserve">ä</text>
+<path d="M164.9,273.5 V282.7 H176.3 V273.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="desc" x="232.7" y="282.5">blank line above / below</text>
+<rect class="cap" x="64.0" y="303.3" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="73.7" y="329.2" style="font-size:24.3px" xml:space="preserve">Q</text>
+<text class="desc" x="232.7" y="329.5">replay the last recorded macro</text>
+<text class="note" x="64.0" y="368.4">Uppercase jumps to first / last: öD äH öM</text>
+<rect x="40.0" y="414.8" width="736.0" height="727.6" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="40.0" y="434.6" width="6" height="26.4" rx="3" fill="#c49cf0"/>
+<text class="head" x="68.0" y="457.3">Quickfix</text>
+<path d="M727.9,448.5 V456.6 H737.7 V448.5" fill="none" stroke="#7dcfff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="740.0" y="456.1" style="font-size:21.1px;fill:#c49cf0" xml:space="preserve">x</text>
+<line x1="64.0" y1="474.7" x2="752.0" y2="474.7" stroke="#1a2847" stroke-width="2"/>
+<rect class="cap" x="64.0" y="490.1" width="64.2" height="35.6" rx="9"/>
+<path d="M76.4,507.3 V516.5 H87.8 V507.3" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="90.5" y="516.0" style="font-size:24.3px" xml:space="preserve">xq</text>
+<text class="desc" x="241.1" y="516.3">show / hide the list</text>
+<rect class="cap" x="64.0" y="537.1" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="73.7" y="563.0" style="font-size:24.3px" xml:space="preserve">öq</text>
+<text class="sep" x="123.6" y="562.2" text-anchor="middle">/</text>
+<rect class="cap" x="135.7" y="537.1" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="145.4" y="563.0" style="font-size:24.3px" xml:space="preserve">äq</text>
+<text class="desc" x="241.1" y="563.3">previous / next entry<tspan class="note" dx="14">öQ äQ ends</tspan></text>
+<rect class="cap" x="64.0" y="584.1" width="89.4" height="35.6" rx="9"/>
+<text class="key" x="73.7" y="610.0" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">Enter</tspan></text>
+<text class="desc" x="241.1" y="610.3">in the list: open, list stays</text>
+<rect class="cap" x="64.0" y="631.1" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="73.7" y="657.0" style="font-size:24.3px" xml:space="preserve">öl</text>
+<text class="sep" x="123.6" y="656.2" text-anchor="middle">/</text>
+<rect class="cap" x="135.7" y="631.1" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="145.4" y="657.0" style="font-size:24.3px" xml:space="preserve">äl</text>
+<text class="desc" x="241.1" y="657.3">location list entries<tspan class="note" dx="14">öL äL ends</tspan></text>
+<text class="sub" x="64.0" y="699.6" fill="#c49cf0" fill-opacity="0.8">FILL IT</text>
+<line x1="159.0" y1="694.3" x2="752.0" y2="694.3" stroke="#1a2847" stroke-width="1.5"/>
+<rect class="cap" x="64.0" y="717.0" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="73.7" y="742.9" style="font-size:24.3px" xml:space="preserve">grr</text>
+<text class="desc" x="241.1" y="743.2">references</text>
+<rect class="cap" x="64.0" y="764.0" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="73.7" y="789.9" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">Tab</tspan></text>
+<text class="sep" x="137.6" y="789.1" text-anchor="middle">/</text>
+<rect class="cap" x="149.7" y="764.0" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="159.4" y="789.9" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">A-</tspan>a</text>
+<text class="desc" x="241.1" y="790.2">in a picker: select / all</text>
+<rect class="cap" x="64.0" y="811.0" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="73.7" y="836.9" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">A-</tspan>q</text>
+<text class="desc" x="241.1" y="837.2">picker selection to the list</text>
+<text class="key" x="64.0" y="883.1" style="font-size:21.9px;fill:#b4c6f5" xml:space="preserve">:grep -w word dir</text>
+<text class="note" x="309.0" y="883.1">ripgrep</text>
+<text class="key" x="64.0" y="930.1" style="font-size:21.9px;fill:#b4c6f5" xml:space="preserve">:compiler ruff | make</text>
+<text class="note" x="361.0" y="930.1">or mypy</text>
+<text class="sub" x="64.0" y="973.5" fill="#c49cf0" fill-opacity="0.8">WORK THROUGH IT</text>
+<line x1="296.0" y1="968.2" x2="752.0" y2="968.2" stroke="#1a2847" stroke-width="1.5"/>
+<text class="key" x="64.0" y="1016.0" style="font-size:21.9px;fill:#b4c6f5" xml:space="preserve">:colder / :cnewer</text>
+<text class="note" x="309.0" y="1016.0">previous / next list</text>
+<text class="key" x="64.0" y="1063.0" style="font-size:21.9px;fill:#b4c6f5" xml:space="preserve">:cdo s/old/new/ | update</text>
+<text class="note" x="400.0" y="1063.0">at every entry</text>
+<text class="key" x="64.0" y="1110.0" style="font-size:21.9px;fill:#b4c6f5" xml:space="preserve">:Cfilter /text/</text>
+<text class="note" x="283.0" y="1110.0">keep matches, ! drops, :Lfilter loc list</text>
+<rect x="40.0" y="1162.4" width="736.0" height="735.7" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="40.0" y="1182.2" width="6" height="26.4" rx="3" fill="#5fd7c8"/>
+<text class="head" x="68.0" y="1204.9">Git</text>
+<path d="M727.9,1196.1 V1204.2 H737.7 V1196.1" fill="none" stroke="#7dcfff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="740.0" y="1203.7" style="font-size:21.1px;fill:#5fd7c8" xml:space="preserve">g</text>
+<line x1="64.0" y1="1222.3" x2="752.0" y2="1222.3" stroke="#1a2847" stroke-width="2"/>
+<rect class="cap" x="64.0" y="1237.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="73.7" y="1263.6" style="font-size:24.3px" xml:space="preserve">äh</text>
+<text class="sep" x="123.6" y="1262.8" text-anchor="middle">/</text>
+<rect class="cap" x="135.7" y="1237.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="145.4" y="1263.6" style="font-size:24.3px" xml:space="preserve">öh</text>
+<text class="desc" x="246.7" y="1263.9">next / previous hunk<tspan class="note" dx="14">äH öH ends</tspan></text>
+<rect class="cap" x="64.0" y="1284.7" width="64.2" height="35.6" rx="9"/>
+<path d="M76.4,1301.9 V1311.1 H87.8 V1301.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="90.5" y="1310.6" style="font-size:24.3px" xml:space="preserve">gp</text>
+<text class="sep" x="140.3" y="1309.8" text-anchor="middle">/</text>
+<rect class="cap" x="152.5" y="1284.7" width="64.2" height="35.6" rx="9"/>
+<path d="M164.9,1301.9 V1311.1 H176.3 V1301.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="179.0" y="1310.6" style="font-size:24.3px" xml:space="preserve">gP</text>
+<text class="desc" x="246.7" y="1310.9">preview hunk inline / popup</text>
+<rect class="cap" x="64.0" y="1331.7" width="64.2" height="35.6" rx="9"/>
+<path d="M76.4,1348.9 V1358.1 H87.8 V1348.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="90.5" y="1357.6" style="font-size:24.3px" xml:space="preserve">gs</text>
+<text class="sep" x="140.3" y="1356.8" text-anchor="middle">/</text>
+<rect class="cap" x="152.5" y="1331.7" width="64.2" height="35.6" rx="9"/>
+<path d="M164.9,1348.9 V1358.1 H176.3 V1348.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="179.0" y="1357.6" style="font-size:24.3px" xml:space="preserve">gr</text>
+<text class="desc" x="246.7" y="1357.9">stage / reset hunk<tspan class="note" dx="14">visual: lines</tspan></text>
+<rect class="cap" x="64.0" y="1378.7" width="64.2" height="35.6" rx="9"/>
+<path d="M76.4,1395.9 V1405.1 H87.8 V1395.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="90.5" y="1404.6" style="font-size:24.3px" xml:space="preserve">gS</text>
+<text class="sep" x="140.3" y="1403.8" text-anchor="middle">/</text>
+<rect class="cap" x="152.5" y="1378.7" width="64.2" height="35.6" rx="9"/>
+<path d="M164.9,1395.9 V1405.1 H176.3 V1395.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="179.0" y="1404.6" style="font-size:24.3px" xml:space="preserve">gR</text>
+<text class="desc" x="246.7" y="1404.9">stage / reset whole buffer<tspan class="note" dx="14">gU unstage</tspan></text>
+<rect class="cap" x="64.0" y="1425.7" width="64.2" height="35.6" rx="9"/>
+<path d="M76.4,1442.9 V1452.1 H87.8 V1442.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="90.5" y="1451.6" style="font-size:24.3px" xml:space="preserve">gb</text>
+<text class="sep" x="140.3" y="1450.8" text-anchor="middle">/</text>
+<rect class="cap" x="152.5" y="1425.7" width="64.2" height="35.6" rx="9"/>
+<path d="M164.9,1442.9 V1452.1 H176.3 V1442.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="179.0" y="1451.6" style="font-size:24.3px" xml:space="preserve">ga</text>
+<text class="desc" x="246.7" y="1451.9">blame line / every line</text>
+<rect class="cap" x="64.0" y="1472.7" width="64.2" height="35.6" rx="9"/>
+<path d="M76.4,1489.9 V1499.1 H87.8 V1489.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="90.5" y="1498.6" style="font-size:24.3px" xml:space="preserve">gd</text>
+<text class="sep" x="140.3" y="1497.8" text-anchor="middle">/</text>
+<rect class="cap" x="152.5" y="1472.7" width="64.2" height="35.6" rx="9"/>
+<path d="M164.9,1489.9 V1499.1 H176.3 V1489.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="179.0" y="1498.6" style="font-size:24.3px" xml:space="preserve">gD</text>
+<text class="desc" x="246.7" y="1498.9">diff vs index / last commit<tspan class="note" dx="14">äc öc  do dp</tspan></text>
+<rect class="cap" x="64.0" y="1519.7" width="64.2" height="35.6" rx="9"/>
+<path d="M76.4,1536.9 V1546.1 H87.8 V1536.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="90.5" y="1545.6" style="font-size:24.3px" xml:space="preserve">gq</text>
+<text class="sep" x="140.3" y="1544.8" text-anchor="middle">/</text>
+<rect class="cap" x="152.5" y="1519.7" width="64.2" height="35.6" rx="9"/>
+<path d="M164.9,1536.9 V1546.1 H176.3 V1536.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="179.0" y="1545.6" style="font-size:24.3px" xml:space="preserve">gQ</text>
+<text class="desc" x="246.7" y="1545.9">hunks to quickfix: file / repo</text>
+<rect class="cap" x="64.0" y="1566.7" width="64.2" height="35.6" rx="9"/>
+<path d="M76.4,1583.9 V1593.1 H87.8 V1583.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="90.5" y="1592.6" style="font-size:24.3px" xml:space="preserve">go</text>
+<text class="sep" x="140.3" y="1591.8" text-anchor="middle">/</text>
+<rect class="cap" x="152.5" y="1566.7" width="64.2" height="35.6" rx="9"/>
+<path d="M164.9,1583.9 V1593.1 H176.3 V1583.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="179.0" y="1592.6" style="font-size:24.3px" xml:space="preserve">gv</text>
+<text class="desc" x="246.7" y="1592.9">open commit / file at revision<tspan class="note" dx="14">hash under cursor</tspan></text>
+<rect class="cap" x="64.0" y="1613.7" width="64.2" height="35.6" rx="9"/>
+<path d="M76.4,1630.9 V1640.1 H87.8 V1630.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="90.5" y="1639.6" style="font-size:24.3px" xml:space="preserve">gc</text>
+<text class="sep" x="140.3" y="1638.8" text-anchor="middle">/</text>
+<rect class="cap" x="152.5" y="1613.7" width="64.2" height="35.6" rx="9"/>
+<path d="M164.9,1630.9 V1640.1 H176.3 V1630.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="179.0" y="1639.6" style="font-size:24.3px" xml:space="preserve">gC</text>
+<text class="desc" x="246.7" y="1639.9">signs vs revision / vs index</text>
+<rect class="cap" x="64.0" y="1660.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="73.7" y="1686.6" style="font-size:24.3px" xml:space="preserve">ih</text>
+<text class="desc" x="246.7" y="1686.9">hunk textobject<tspan class="note" dx="14">dih discards</tspan></text>
+<text class="sub" x="64.0" y="1729.2" fill="#5fd7c8" fill-opacity="0.8">REPOSITORY</text>
+<line x1="221.0" y1="1723.9" x2="752.0" y2="1723.9" stroke="#1a2847" stroke-width="1.5"/>
+<rect class="cap" x="64.0" y="1746.6" width="64.2" height="35.6" rx="9"/>
+<path d="M76.4,1763.8 V1773.0 H87.8 V1763.8" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="90.5" y="1772.5" style="font-size:24.3px" xml:space="preserve">gg</text>
+<text class="desc" x="246.7" y="1772.8">changed files<tspan class="note" dx="14">← stage  → unstage</tspan></text>
+<rect class="cap" x="64.0" y="1793.6" width="64.2" height="35.6" rx="9"/>
+<path d="M76.4,1810.8 V1820.0 H87.8 V1810.8" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="90.5" y="1819.5" style="font-size:24.3px" xml:space="preserve">gl</text>
+<text class="sep" x="140.3" y="1818.7" text-anchor="middle">/</text>
+<rect class="cap" x="152.5" y="1793.6" width="64.2" height="35.6" rx="9"/>
+<path d="M164.9,1810.8 V1820.0 H176.3 V1810.8" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="179.0" y="1819.5" style="font-size:24.3px" xml:space="preserve">gL</text>
+<text class="desc" x="246.7" y="1819.8">log: repo / this file</text>
+<rect class="cap" x="64.0" y="1840.6" width="64.2" height="35.6" rx="9"/>
+<path d="M76.4,1857.8 V1867.0 H87.8 V1857.8" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="90.5" y="1866.5" style="font-size:24.3px" xml:space="preserve">gB</text>
+<text class="desc" x="246.7" y="1866.8">branches</text>
+<rect x="796.0" y="40.0" width="736.0" height="320.8" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="796.0" y="59.8" width="6" height="26.4" rx="3" fill="#a99cf5"/>
+<text class="head" x="824.0" y="82.5">Config</text>
+<path d="M1483.9,73.7 V81.8 H1493.7 V73.7" fill="none" stroke="#7dcfff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1496.0" y="81.3" style="font-size:21.1px;fill:#a99cf5" xml:space="preserve">r</text>
+<line x1="820.0" y1="99.9" x2="1508.0" y2="99.9" stroke="#1a2847" stroke-width="2"/>
+<rect class="cap" x="820.0" y="115.3" width="64.2" height="35.6" rx="9"/>
+<path d="M832.4,132.5 V141.7 H843.8 V132.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="846.5" y="141.2" style="font-size:24.3px" xml:space="preserve">rc</text>
+<text class="sep" x="896.4" y="140.4" text-anchor="middle">/</text>
+<rect class="cap" x="908.5" y="115.3" width="64.2" height="35.6" rx="9"/>
+<path d="M920.9,132.5 V141.7 H932.3 V132.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="935.0" y="141.2" style="font-size:24.3px" xml:space="preserve">rv</text>
+<text class="desc" x="1002.7" y="141.5">edit init.lua / in a split</text>
+<rect class="cap" x="820.0" y="162.3" width="64.2" height="35.6" rx="9"/>
+<path d="M832.4,179.5 V188.7 H843.8 V179.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="846.5" y="188.2" style="font-size:24.3px" xml:space="preserve">rr</text>
+<text class="desc" x="1002.7" y="188.5">save and source this file</text>
+<rect class="cap" x="820.0" y="209.3" width="64.2" height="35.6" rx="9"/>
+<path d="M832.4,226.5 V235.7 H843.8 V226.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="846.5" y="235.2" style="font-size:24.3px" xml:space="preserve">rd</text>
+<text class="desc" x="1002.7" y="235.5">config directory in oil</text>
+<rect class="cap" x="820.0" y="256.3" width="64.2" height="35.6" rx="9"/>
+<path d="M832.4,273.5 V282.7 H843.8 V273.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="846.5" y="282.2" style="font-size:24.3px" xml:space="preserve">rp</text>
+<text class="sep" x="896.4" y="281.4" text-anchor="middle">/</text>
+<rect class="cap" x="908.5" y="256.3" width="64.2" height="35.6" rx="9"/>
+<path d="M920.9,273.5 V282.7 H932.3 V273.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="935.0" y="282.2" style="font-size:24.3px" xml:space="preserve">rm</text>
+<text class="desc" x="1002.7" y="282.5">update plugins / Mason</text>
+<rect class="cap" x="820.0" y="303.3" width="64.2" height="35.6" rx="9"/>
+<path d="M832.4,320.5 V329.7 H843.8 V320.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="846.5" y="329.2" style="font-size:24.3px" xml:space="preserve">rh</text>
+<text class="desc" x="1002.7" y="329.5">checkhealth</text>
+<rect x="796.0" y="380.8" width="736.0" height="1155.4" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="796.0" y="400.6" width="6" height="26.4" rx="3" fill="#c49cf0"/>
+<text class="head" x="824.0" y="423.3">Merge conflicts</text>
+<text class="key" x="1352.0" y="422.1" style="font-size:21.1px;fill:#c49cf0" xml:space="preserve">git mergetool</text>
+<line x1="820.0" y1="440.7" x2="1508.0" y2="440.7" stroke="#1a2847" stroke-width="2"/>
+<text class="note" x="820.0" y="474.2">LOCAL  |  MERGED (you edit)  |  REMOTE</text>
+<text class="note" x="820.0" y="508.2">Rebase: LOCAL = branch onto, REMOTE = your commit</text>
+<rect class="cap" x="820.0" y="524.1" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="829.7" y="550.0" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>h</text>
+<text class="sep" x="893.5" y="549.2" text-anchor="middle">/</text>
+<rect class="cap" x="905.7" y="524.1" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="915.4" y="550.0" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>l</text>
+<text class="desc" x="1079.4" y="550.3">move between panes</text>
+<rect class="cap" x="820.0" y="571.1" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="829.7" y="597.0" style="font-size:24.3px" xml:space="preserve">äc</text>
+<text class="sep" x="879.5" y="596.2" text-anchor="middle">/</text>
+<rect class="cap" x="891.7" y="571.1" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="901.4" y="597.0" style="font-size:24.3px" xml:space="preserve">öc</text>
+<text class="desc" x="1079.4" y="597.3">next / previous conflict</text>
+<rect class="cap" x="820.0" y="618.1" width="215.4" height="35.6" rx="9"/>
+<text class="key" x="829.7" y="644.0" style="font-size:24.3px" xml:space="preserve">:diffget LOCAL</text>
+<text class="desc" x="1079.4" y="644.3">take the LOCAL side</text>
+<rect class="cap" x="820.0" y="665.1" width="229.4" height="35.6" rx="9"/>
+<text class="key" x="829.7" y="691.0" style="font-size:24.3px" xml:space="preserve">:diffget REMOTE</text>
+<text class="desc" x="1079.4" y="691.3">take the REMOTE side</text>
+<rect class="cap" x="820.0" y="712.1" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="829.7" y="738.0" style="font-size:24.3px" xml:space="preserve">dd</text>
+<text class="desc" x="1079.4" y="738.3">on the marker lines: keep both</text>
+<rect class="cap" x="820.0" y="759.1" width="173.4" height="35.6" rx="9"/>
+<text class="key" x="829.7" y="785.0" style="font-size:24.3px" xml:space="preserve">:diffupdate</text>
+<text class="desc" x="1079.4" y="785.3">refresh after hand edits</text>
+<rect class="cap" x="820.0" y="806.1" width="64.2" height="35.6" rx="9"/>
+<path d="M832.4,823.3 V832.5 H843.8 V823.3" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="846.5" y="832.0" style="font-size:24.3px" xml:space="preserve">gb</text>
+<text class="desc" x="1079.4" y="832.3">commit behind this line<tspan class="note" dx="14">side panes</tspan></text>
+<text class="sub" x="820.0" y="874.6" fill="#c49cf0" fill-opacity="0.8">FINISH A FILE</text>
+<line x1="991.0" y1="869.3" x2="1508.0" y2="869.3" stroke="#1a2847" stroke-width="1.5"/>
+<rect class="cap" x="820.0" y="892.0" width="131.4" height="35.6" rx="9"/>
+<text class="key" x="829.7" y="917.9" style="font-size:24.3px" xml:space="preserve">/&lt;&lt;&lt;&lt;&lt;&lt;&lt;</text>
+<text class="desc" x="1079.4" y="918.2">markers left? git does not check</text>
+<rect class="cap" x="820.0" y="939.0" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="829.7" y="964.9" style="font-size:24.3px" xml:space="preserve">:xa</text>
+<text class="desc" x="1079.4" y="965.2">save + close: git adds it, next file</text>
+<rect class="cap" x="820.0" y="986.0" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="829.7" y="1011.9" style="font-size:24.3px" xml:space="preserve">:cq</text>
+<text class="desc" x="1079.4" y="1012.2">give up: drops your edits to it</text>
+<text class="sub" x="820.0" y="1054.5" fill="#c49cf0" fill-opacity="0.8">COMMIT MESSAGE EDITOR</text>
+<line x1="1131.0" y1="1049.2" x2="1508.0" y2="1049.2" stroke="#1a2847" stroke-width="1.5"/>
+<rect class="cap" x="820.0" y="1071.9" width="50.2" height="35.6" rx="9"/>
+<path d="M832.4,1089.1 V1098.3 H843.8 V1089.1" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="846.5" y="1097.8" style="font-size:24.3px" xml:space="preserve">f</text>
+<text class="desc" x="1079.4" y="1098.1">wrap the body at 72 columns</text>
+<rect class="cap" x="820.0" y="1118.9" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="829.7" y="1144.8" style="font-size:24.3px" xml:space="preserve">:wq</text>
+<text class="sep" x="893.5" y="1144.0" text-anchor="middle">/</text>
+<rect class="cap" x="905.7" y="1118.9" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="915.4" y="1144.8" style="font-size:24.3px" xml:space="preserve">:cq</text>
+<text class="desc" x="1079.4" y="1145.1">accept, rebase goes on / pause</text>
+<text class="sub" x="820.0" y="1187.4" fill="#c49cf0" fill-opacity="0.8">SHELL</text>
+<line x1="907.0" y1="1182.1" x2="1508.0" y2="1182.1" stroke="#1a2847" stroke-width="1.5"/>
+<text class="key" x="820.0" y="1229.9" style="font-size:21.9px;fill:#66739a">$</text>
+<text class="key" x="846.0" y="1229.9" style="font-size:21.9px;fill:#b4c6f5" xml:space="preserve">git mergetool</text>
+<text class="note" x="1039.0" y="1229.9">one file at a time</text>
+<text class="key" x="820.0" y="1276.9" style="font-size:21.9px;fill:#66739a">$</text>
+<text class="key" x="846.0" y="1276.9" style="font-size:21.9px;fill:#b4c6f5" xml:space="preserve">git mergetool -t nvimdiff</text>
+<text class="note" x="1195.0" y="1276.9">adds BASE</text>
+<text class="key" x="820.0" y="1323.9" style="font-size:21.9px;fill:#66739a">$</text>
+<text class="key" x="846.0" y="1323.9" style="font-size:21.9px;fill:#b4c6f5" xml:space="preserve">git checkout -m -- &lt;file&gt;</text>
+<text class="note" x="1195.0" y="1323.9">redo a file</text>
+<text class="key" x="820.0" y="1370.9" style="font-size:21.9px;fill:#66739a">$</text>
+<text class="key" x="846.0" y="1370.9" style="font-size:21.9px;fill:#b4c6f5" xml:space="preserve">git stash --keep-index</text>
+<text class="note" x="1156.0" y="1370.9">park unstaged leftovers</text>
+<text class="sub" x="820.0" y="1414.3" fill="#c49cf0" fill-opacity="0.8">WITHOUT MERGETOOL</text>
+<line x1="1086.0" y1="1409.0" x2="1508.0" y2="1409.0" stroke="#1a2847" stroke-width="1.5"/>
+<text class="key" x="820.0" y="1456.8" style="font-size:21.9px;fill:#b4c6f5" xml:space="preserve">:!git add %</text>
+<text class="note" x="987.0" y="1456.8">stage the current file</text>
+<text class="key" x="820.0" y="1503.8" style="font-size:21.9px;fill:#b4c6f5" xml:space="preserve">:!git -c core.editor=true rebase --continue</text>
+<rect x="796.0" y="1556.2" width="736.0" height="320.8" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="796.0" y="1576.0" width="6" height="26.4" rx="3" fill="#a99cf5"/>
+<text class="head" x="824.0" y="1598.7">Completion</text>
+<text class="key" x="1436.0" y="1597.5" style="font-size:21.1px;fill:#a99cf5" xml:space="preserve">insert</text>
+<line x1="820.0" y1="1616.1" x2="1508.0" y2="1616.1" stroke="#1a2847" stroke-width="2"/>
+<rect class="cap" x="820.0" y="1631.5" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="829.7" y="1657.4" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>y</text>
+<text class="sep" x="893.5" y="1656.6" text-anchor="middle">/</text>
+<rect class="cap" x="905.7" y="1631.5" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="915.4" y="1657.4" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>e</text>
+<text class="desc" x="1025.1" y="1657.7">accept / cancel</text>
+<rect class="cap" x="820.0" y="1678.5" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="829.7" y="1704.4" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>n</text>
+<text class="sep" x="893.5" y="1703.6" text-anchor="middle">/</text>
+<rect class="cap" x="905.7" y="1678.5" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="915.4" y="1704.4" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>p</text>
+<text class="desc" x="1025.1" y="1704.7">next / previous item</text>
+<rect class="cap" x="820.0" y="1725.5" width="117.4" height="35.6" rx="9"/>
+<text class="key" x="829.7" y="1751.4" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-Space</tspan></text>
+<text class="desc" x="1025.1" y="1751.7">menu, then documentation</text>
+<rect class="cap" x="820.0" y="1772.5" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="829.7" y="1798.4" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>k</text>
+<text class="desc" x="1025.1" y="1798.7">signature help</text>
+<rect class="cap" x="820.0" y="1819.5" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="829.7" y="1845.4" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">Tab</tspan></text>
+<text class="sep" x="893.5" y="1844.6" text-anchor="middle">/</text>
+<rect class="cap" x="905.7" y="1819.5" width="89.4" height="35.6" rx="9"/>
+<text class="key" x="915.4" y="1845.4" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">S-Tab</tspan></text>
+<text class="desc" x="1025.1" y="1845.7">snippet placeholders</text>
+<rect x="1552.0" y="40.0" width="736.0" height="367.8" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="1552.0" y="59.8" width="6" height="26.4" rx="3" fill="#7aa2f7"/>
+<text class="head" x="1580.0" y="82.5">Find</text>
+<path d="M2239.9,73.7 V81.8 H2249.7 V73.7" fill="none" stroke="#7dcfff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2252.0" y="81.3" style="font-size:21.1px;fill:#7aa2f7" xml:space="preserve">s</text>
+<line x1="1576.0" y1="99.9" x2="2264.0" y2="99.9" stroke="#1a2847" stroke-width="2"/>
+<rect class="cap" x="1576.0" y="115.3" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,132.5 V141.7 H1599.8 V132.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="141.2" style="font-size:24.3px" xml:space="preserve">sf</text>
+<text class="sep" x="1652.4" y="140.4" text-anchor="middle">/</text>
+<rect class="cap" x="1664.5" y="115.3" width="64.2" height="35.6" rx="9"/>
+<path d="M1676.9,132.5 V141.7 H1688.3 V132.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1691.0" y="141.2" style="font-size:24.3px" xml:space="preserve">s.</text>
+<text class="desc" x="1758.7" y="141.5">find files / recent files</text>
+<rect class="cap" x="1576.0" y="162.3" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,179.5 V188.7 H1599.8 V179.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="188.2" style="font-size:24.3px" xml:space="preserve">sg</text>
+<text class="sep" x="1652.4" y="187.4" text-anchor="middle">/</text>
+<rect class="cap" x="1664.5" y="162.3" width="64.2" height="35.6" rx="9"/>
+<path d="M1676.9,179.5 V188.7 H1688.3 V179.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1691.0" y="188.2" style="font-size:24.3px" xml:space="preserve">sw</text>
+<text class="desc" x="1758.7" y="188.5">grep project / word under cursor</text>
+<rect class="cap" x="1576.0" y="209.3" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,226.5 V235.7 H1599.8 V226.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="235.2" style="font-size:24.3px" xml:space="preserve">ss</text>
+<text class="sep" x="1652.4" y="234.4" text-anchor="middle">/</text>
+<rect class="cap" x="1664.5" y="209.3" width="64.2" height="35.6" rx="9"/>
+<path d="M1676.9,226.5 V235.7 H1688.3 V226.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1691.0" y="235.2" style="font-size:24.3px" xml:space="preserve">sS</text>
+<text class="desc" x="1758.7" y="235.5">symbols: this file / project</text>
+<rect class="cap" x="1576.0" y="256.3" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,273.5 V282.7 H1599.8 V273.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="282.2" style="font-size:24.3px" xml:space="preserve">st</text>
+<text class="desc" x="1758.7" y="282.5">treesitter symbols<tspan class="note" dx="14">no LSP</tspan></text>
+<rect class="cap" x="1576.0" y="303.3" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,320.5 V329.7 H1599.8 V320.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="329.2" style="font-size:24.3px" xml:space="preserve">sh</text>
+<text class="sep" x="1652.4" y="328.4" text-anchor="middle">/</text>
+<rect class="cap" x="1664.5" y="303.3" width="64.2" height="35.6" rx="9"/>
+<path d="M1676.9,320.5 V329.7 H1688.3 V320.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1691.0" y="329.2" style="font-size:24.3px" xml:space="preserve">sd</text>
+<text class="desc" x="1758.7" y="329.5">help / diagnostics</text>
+<rect class="cap" x="1576.0" y="350.3" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,367.5 V376.7 H1599.8 V367.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="376.2" style="font-size:24.3px" xml:space="preserve">sr</text>
+<text class="sep" x="1652.4" y="375.4" text-anchor="middle">/</text>
+<rect class="cap" x="1664.5" y="350.3" width="64.2" height="35.6" rx="9"/>
+<path d="M1676.9,367.5 V376.7 H1688.3 V367.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1691.0" y="376.2" style="font-size:24.3px" xml:space="preserve">sp</text>
+<text class="desc" x="1758.7" y="376.5">resume picker / all pickers</text>
+<rect x="1552.0" y="427.8" width="736.0" height="727.6" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="1552.0" y="447.6" width="6" height="26.4" rx="3" fill="#7dcfff"/>
+<text class="head" x="1580.0" y="470.3">Move</text>
+<line x1="1576.0" y1="487.7" x2="2264.0" y2="487.7" stroke="#1a2847" stroke-width="2"/>
+<rect class="cap" x="1576.0" y="503.1" width="145.4" height="35.6" rx="9"/>
+<text class="key" x="1585.7" y="529.0" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>h/j/k/l</text>
+<text class="desc" x="1796.8" y="529.3">window left / down / up / right</text>
+<rect class="cap" x="1576.0" y="550.1" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="1585.7" y="576.0" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>d</text>
+<text class="sep" x="1649.6" y="575.2" text-anchor="middle">/</text>
+<rect class="cap" x="1661.7" y="550.1" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="1671.4" y="576.0" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>u</text>
+<text class="desc" x="1796.8" y="576.3">half page down / up, centred</text>
+<rect class="cap" x="1576.0" y="597.1" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="1585.7" y="623.0" style="font-size:24.3px" xml:space="preserve">n</text>
+<text class="sep" x="1621.6" y="622.2" text-anchor="middle">/</text>
+<rect class="cap" x="1633.7" y="597.1" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="1643.4" y="623.0" style="font-size:24.3px" xml:space="preserve">N</text>
+<text class="desc" x="1796.8" y="623.3">next / previous match, centred</text>
+<rect class="cap" x="1576.0" y="644.1" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="1585.7" y="670.0" style="font-size:24.3px" xml:space="preserve">äm</text>
+<text class="sep" x="1635.6" y="669.2" text-anchor="middle">/</text>
+<rect class="cap" x="1647.7" y="644.1" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="1657.4" y="670.0" style="font-size:24.3px" xml:space="preserve">öm</text>
+<text class="desc" x="1796.8" y="670.3">next / prev function<tspan class="note" dx="14">äM öM ends</tspan></text>
+<rect class="cap" x="1576.0" y="691.1" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="1585.7" y="717.0" style="font-size:24.3px" xml:space="preserve">;</text>
+<text class="sep" x="1621.6" y="716.2" text-anchor="middle">/</text>
+<rect class="cap" x="1633.7" y="691.1" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="1643.4" y="717.0" style="font-size:24.3px" xml:space="preserve">,</text>
+<text class="desc" x="1796.8" y="717.3">repeat last jump or f / t</text>
+<rect class="cap" x="1576.0" y="738.1" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="1585.7" y="764.0" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">Esc</tspan></text>
+<text class="desc" x="1796.8" y="764.3">clear search highlight</text>
+<text class="sub" x="1576.0" y="806.6" fill="#7dcfff" fill-opacity="0.8">BETWEEN FILES</text>
+<line x1="1763.0" y1="801.3" x2="2264.0" y2="801.3" stroke="#1a2847" stroke-width="1.5"/>
+<rect class="cap" x="1576.0" y="824.0" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="1585.7" y="849.9" style="font-size:24.3px" xml:space="preserve">gf</text>
+<text class="sep" x="1635.6" y="849.1" text-anchor="middle">/</text>
+<rect class="cap" x="1647.7" y="824.0" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="1657.4" y="849.9" style="font-size:24.3px" xml:space="preserve">gx</text>
+<text class="desc" x="1796.8" y="850.2">follow file or link / open in browser</text>
+<rect class="cap" x="1576.0" y="871.0" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="1585.7" y="896.9" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>o</text>
+<text class="sep" x="1649.6" y="896.1" text-anchor="middle">/</text>
+<rect class="cap" x="1661.7" y="871.0" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="1671.4" y="896.9" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>i</text>
+<text class="desc" x="1796.8" y="897.2">back / forward, across files</text>
+<rect class="cap" x="1576.0" y="918.0" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="1585.7" y="943.9" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>^</text>
+<text class="desc" x="1796.8" y="944.2">previous file and back</text>
+<text class="sub" x="1576.0" y="986.5" fill="#7dcfff" fill-opacity="0.8">FOLDS</text>
+<line x1="1668.0" y1="981.2" x2="2264.0" y2="981.2" stroke="#1a2847" stroke-width="1.5"/>
+<rect class="cap" x="1576.0" y="1003.9" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="1585.7" y="1029.8" style="font-size:24.3px" xml:space="preserve">za</text>
+<text class="sep" x="1635.6" y="1029.0" text-anchor="middle">/</text>
+<rect class="cap" x="1647.7" y="1003.9" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="1657.4" y="1029.8" style="font-size:24.3px" xml:space="preserve">zo</text>
+<text class="sep" x="1707.3" y="1029.0" text-anchor="middle">/</text>
+<rect class="cap" x="1719.4" y="1003.9" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="1729.1" y="1029.8" style="font-size:24.3px" xml:space="preserve">zc</text>
+<text class="desc" x="1796.8" y="1030.1">toggle / open / close fold</text>
+<rect class="cap" x="1576.0" y="1050.9" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="1585.7" y="1076.8" style="font-size:24.3px" xml:space="preserve">zR</text>
+<text class="sep" x="1635.6" y="1076.0" text-anchor="middle">/</text>
+<rect class="cap" x="1647.7" y="1050.9" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="1657.4" y="1076.8" style="font-size:24.3px" xml:space="preserve">zM</text>
+<text class="desc" x="1796.8" y="1077.1">open all / close all</text>
+<rect class="cap" x="1576.0" y="1097.9" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="1585.7" y="1123.8" style="font-size:24.3px" xml:space="preserve">zj</text>
+<text class="sep" x="1635.6" y="1123.0" text-anchor="middle">/</text>
+<rect class="cap" x="1647.7" y="1097.9" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="1657.4" y="1123.8" style="font-size:24.3px" xml:space="preserve">zk</text>
+<text class="desc" x="1796.8" y="1124.1">next / previous fold</text>
+<rect x="1552.0" y="1175.4" width="736.0" height="727.6" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="1552.0" y="1195.2" width="6" height="26.4" rx="3" fill="#7aa2f7"/>
+<text class="head" x="1580.0" y="1217.9">Toggles</text>
+<path d="M2239.9,1209.1 V1217.2 H2249.7 V1209.1" fill="none" stroke="#7dcfff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2252.0" y="1216.7" style="font-size:21.1px;fill:#7aa2f7" xml:space="preserve">u</text>
+<line x1="1576.0" y1="1235.3" x2="2264.0" y2="1235.3" stroke="#1a2847" stroke-width="2"/>
+<rect class="cap" x="1576.0" y="1250.7" width="50.2" height="35.6" rx="9"/>
+<path d="M1588.4,1267.9 V1277.1 H1599.8 V1267.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="1276.6" style="font-size:24.3px" xml:space="preserve">t</text>
+<text class="sep" x="1638.4" y="1275.8" text-anchor="middle">/</text>
+<rect class="cap" x="1650.5" y="1250.7" width="117.4" height="35.6" rx="9"/>
+<text class="key" x="1660.2" y="1276.6" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">Esc</tspan> <tspan class="mod">Esc</tspan></text>
+<text class="desc" x="1797.9" y="1276.9">terminal / leave terminal mode</text>
+<rect class="cap" x="1576.0" y="1297.7" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,1314.9 V1324.1 H1599.8 V1314.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="1323.6" style="font-size:24.3px" xml:space="preserve">uc</text>
+<text class="sep" x="1652.4" y="1322.8" text-anchor="middle">/</text>
+<rect class="cap" x="1664.5" y="1297.7" width="64.2" height="35.6" rx="9"/>
+<path d="M1676.9,1314.9 V1324.1 H1688.3 V1314.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1691.0" y="1323.6" style="font-size:24.3px" xml:space="preserve">uz</text>
+<text class="desc" x="1797.9" y="1323.9">colorscheme / zen mode</text>
+<rect class="cap" x="1576.0" y="1344.7" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,1361.9 V1371.1 H1599.8 V1361.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="1370.6" style="font-size:24.3px" xml:space="preserve">uw</text>
+<text class="sep" x="1652.4" y="1369.8" text-anchor="middle">/</text>
+<rect class="cap" x="1664.5" y="1344.7" width="64.2" height="35.6" rx="9"/>
+<path d="M1676.9,1361.9 V1371.1 H1688.3 V1361.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1691.0" y="1370.6" style="font-size:24.3px" xml:space="preserve">ul</text>
+<text class="desc" x="1797.9" y="1370.9">whitespace / invisibles</text>
+<rect class="cap" x="1576.0" y="1391.7" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,1408.9 V1418.1 H1599.8 V1408.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="1417.6" style="font-size:24.3px" xml:space="preserve">uf</text>
+<text class="sep" x="1652.4" y="1416.8" text-anchor="middle">/</text>
+<rect class="cap" x="1664.5" y="1391.7" width="64.2" height="35.6" rx="9"/>
+<path d="M1676.9,1408.9 V1418.1 H1688.3 V1408.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1691.0" y="1417.6" style="font-size:24.3px" xml:space="preserve">uh</text>
+<text class="desc" x="1797.9" y="1417.9">format on save / inlay hints</text>
+<rect class="cap" x="1576.0" y="1438.7" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,1455.9 V1465.1 H1599.8 V1455.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="1464.6" style="font-size:24.3px" xml:space="preserve">up</text>
+<text class="sep" x="1652.4" y="1463.8" text-anchor="middle">/</text>
+<rect class="cap" x="1664.5" y="1438.7" width="64.2" height="35.6" rx="9"/>
+<path d="M1676.9,1455.9 V1465.1 H1688.3 V1455.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1691.0" y="1464.6" style="font-size:24.3px" xml:space="preserve">uP</text>
+<text class="desc" x="1797.9" y="1464.9">markdown preview on / off</text>
+<rect class="cap" x="1576.0" y="1485.7" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,1502.9 V1512.1 H1599.8 V1502.9" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="1511.6" style="font-size:24.3px" xml:space="preserve">uu</text>
+<text class="desc" x="1797.9" y="1511.9">undo tree</text>
+<text class="sub" x="1576.0" y="1554.2" fill="#7aa2f7" fill-opacity="0.8">GIT DISPLAY</text>
+<path d="M1732.3,1547.2 V1554.6 H1742.1 V1547.2" fill="none" stroke="#7dcfff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1744.4" y="1554.2" style="font-size:19.580000000000002px;fill:#7aa2f7" xml:space="preserve">u</text>
+<line x1="1778.4" y1="1548.9" x2="2264.0" y2="1548.9" stroke="#1a2847" stroke-width="1.5"/>
+<rect class="cap" x="1576.0" y="1571.6" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,1588.8 V1598.0 H1599.8 V1588.8" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="1597.5" style="font-size:24.3px" xml:space="preserve">ub</text>
+<text class="desc" x="1797.9" y="1597.8">inline blame, cursor line</text>
+<rect class="cap" x="1576.0" y="1618.6" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,1635.8 V1645.0 H1599.8 V1635.8" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="1644.5" style="font-size:24.3px" xml:space="preserve">uW</text>
+<text class="sep" x="1652.4" y="1643.7" text-anchor="middle">/</text>
+<rect class="cap" x="1664.5" y="1618.6" width="64.2" height="35.6" rx="9"/>
+<path d="M1676.9,1635.8 V1645.0 H1688.3 V1635.8" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1691.0" y="1644.5" style="font-size:24.3px" xml:space="preserve">uL</text>
+<text class="desc" x="1797.9" y="1644.8">word diff / line backgrounds</text>
+<rect class="cap" x="1576.0" y="1665.6" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,1682.8 V1692.0 H1599.8 V1682.8" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="1691.5" style="font-size:24.3px" xml:space="preserve">uN</text>
+<text class="sep" x="1652.4" y="1690.7" text-anchor="middle">/</text>
+<rect class="cap" x="1664.5" y="1665.6" width="64.2" height="35.6" rx="9"/>
+<path d="M1676.9,1682.8 V1692.0 H1688.3 V1682.8" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1691.0" y="1691.5" style="font-size:24.3px" xml:space="preserve">uG</text>
+<text class="desc" x="1797.9" y="1691.8">line numbers / signs</text>
+<rect class="cap" x="1576.0" y="1712.6" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,1729.8 V1739.0 H1599.8 V1729.8" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="1738.5" style="font-size:24.3px" xml:space="preserve">uD</text>
+<text class="desc" x="1797.9" y="1738.8">removed lines in place</text>
+<text class="sub" x="1576.0" y="1781.1" fill="#7aa2f7" fill-opacity="0.8">SESSIONS</text>
+<path d="M1702.3,1774.1 V1781.5 H1712.1 V1774.1" fill="none" stroke="#7dcfff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1714.4" y="1781.1" style="font-size:19.580000000000002px;fill:#7aa2f7" xml:space="preserve">S</text>
+<line x1="1748.4" y1="1775.8" x2="2264.0" y2="1775.8" stroke="#1a2847" stroke-width="1.5"/>
+<rect class="cap" x="1576.0" y="1798.5" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,1815.7 V1824.9 H1599.8 V1815.7" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="1824.4" style="font-size:24.3px" xml:space="preserve">Ss</text>
+<text class="sep" x="1652.4" y="1823.6" text-anchor="middle">/</text>
+<rect class="cap" x="1664.5" y="1798.5" width="64.2" height="35.6" rx="9"/>
+<path d="M1676.9,1815.7 V1824.9 H1688.3 V1815.7" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1691.0" y="1824.4" style="font-size:24.3px" xml:space="preserve">Sl</text>
+<text class="desc" x="1797.9" y="1824.7">restore this dir / last</text>
+<rect class="cap" x="1576.0" y="1845.5" width="64.2" height="35.6" rx="9"/>
+<path d="M1588.4,1862.7 V1871.9 H1599.8 V1862.7" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1602.5" y="1871.4" style="font-size:24.3px" xml:space="preserve">Sf</text>
+<text class="sep" x="1652.4" y="1870.6" text-anchor="middle">/</text>
+<rect class="cap" x="1664.5" y="1845.5" width="64.2" height="35.6" rx="9"/>
+<path d="M1676.9,1862.7 V1871.9 H1688.3 V1862.7" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="1691.0" y="1871.4" style="font-size:24.3px" xml:space="preserve">Sd</text>
+<text class="desc" x="1797.9" y="1871.7">pick / do not save on exit</text>
+<rect x="2308.0" y="40.0" width="736.0" height="649.8" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="2308.0" y="59.8" width="6" height="26.4" rx="3" fill="#7dcfff"/>
+<text class="head" x="2336.0" y="82.5">Files</text>
+<text class="key" x="2984.0" y="81.3" style="font-size:21.1px;fill:#7dcfff" xml:space="preserve">oil</text>
+<line x1="2332.0" y1="99.9" x2="3020.0" y2="99.9" stroke="#1a2847" stroke-width="2"/>
+<rect class="cap" x="2332.0" y="115.3" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="141.2" style="font-size:24.3px" xml:space="preserve">-</text>
+<text class="sep" x="2377.6" y="140.4" text-anchor="middle">/</text>
+<rect class="cap" x="2389.7" y="115.3" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="2399.4" y="141.2" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>c</text>
+<text class="desc" x="2594.8" y="141.5">open directory / back to the file</text>
+<rect class="cap" x="2332.0" y="162.3" width="89.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="188.2" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">Enter</tspan></text>
+<text class="desc" x="2594.8" y="188.5">open a file / enter a directory</text>
+<rect class="cap" x="2332.0" y="209.3" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="235.2" style="font-size:24.3px" xml:space="preserve">o</text>
+<text class="desc" x="2594.8" y="235.5">create: type a name<tspan class="note" dx="14">name/ = directory</tspan></text>
+<rect class="cap" x="2332.0" y="256.3" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="282.2" style="font-size:24.3px" xml:space="preserve">cw</text>
+<text class="desc" x="2594.8" y="282.5">rename: edit the name</text>
+<rect class="cap" x="2332.0" y="303.3" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="329.2" style="font-size:24.3px" xml:space="preserve">dd</text>
+<text class="desc" x="2594.8" y="329.5">delete<tspan class="note" dx="14">permanent</tspan></text>
+<rect class="cap" x="2332.0" y="350.3" width="103.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="376.2" style="font-size:24.3px" xml:space="preserve">dd … p</text>
+<text class="desc" x="2594.8" y="376.5">move: paste in another directory</text>
+<rect class="cap" x="2332.0" y="397.3" width="103.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="423.2" style="font-size:24.3px" xml:space="preserve">yy … p</text>
+<text class="desc" x="2594.8" y="423.5">copy</text>
+<rect class="cap" x="2332.0" y="444.3" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="470.2" style="font-size:24.3px" xml:space="preserve">:w</text>
+<text class="desc" x="2594.8" y="470.5">apply: lists the changes, asks first</text>
+<rect class="cap" x="2332.0" y="491.3" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="517.2" style="font-size:24.3px" xml:space="preserve">u</text>
+<text class="sep" x="2377.6" y="516.4" text-anchor="middle">/</text>
+<rect class="cap" x="2389.7" y="491.3" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="2399.4" y="517.2" style="font-size:24.3px" xml:space="preserve">:e!</text>
+<text class="desc" x="2594.8" y="517.5">undo / discard unsaved changes</text>
+<rect class="cap" x="2332.0" y="538.3" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="564.2" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>p</text>
+<text class="sep" x="2405.6" y="563.4" text-anchor="middle">/</text>
+<rect class="cap" x="2417.7" y="538.3" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2427.4" y="564.2" style="font-size:24.3px" xml:space="preserve">gx</text>
+<text class="desc" x="2594.8" y="564.5">preview / open in the system app</text>
+<rect class="cap" x="2332.0" y="585.3" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="611.2" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>s</text>
+<text class="sep" x="2405.6" y="610.4" text-anchor="middle">/</text>
+<rect class="cap" x="2417.7" y="585.3" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="2427.4" y="611.2" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>h</text>
+<text class="sep" x="2491.3" y="610.4" text-anchor="middle">/</text>
+<rect class="cap" x="2503.4" y="585.3" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="2513.1" y="611.2" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>t</text>
+<text class="desc" x="2594.8" y="611.5">open in vsplit / split / tab</text>
+<rect class="cap" x="2332.0" y="632.3" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="658.2" style="font-size:24.3px" xml:space="preserve">g.</text>
+<text class="sep" x="2391.6" y="657.4" text-anchor="middle">/</text>
+<rect class="cap" x="2403.7" y="632.3" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2413.4" y="658.2" style="font-size:24.3px" xml:space="preserve">g?</text>
+<text class="desc" x="2594.8" y="658.5">hidden files / all oil keys</text>
+<rect x="2308.0" y="709.8" width="736.0" height="226.8" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="2308.0" y="729.6" width="6" height="26.4" rx="3" fill="#5fd7c8"/>
+<text class="head" x="2336.0" y="752.3">Tests</text>
+<path d="M2995.9,743.5 V751.6 H3005.7 V743.5" fill="none" stroke="#7dcfff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3008.0" y="751.1" style="font-size:21.1px;fill:#5fd7c8" xml:space="preserve">T</text>
+<line x1="2332.0" y1="769.7" x2="3020.0" y2="769.7" stroke="#1a2847" stroke-width="2"/>
+<rect class="cap" x="2332.0" y="785.1" width="64.2" height="35.6" rx="9"/>
+<path d="M2344.4,802.3 V811.5 H2355.8 V802.3" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2358.5" y="811.0" style="font-size:24.3px" xml:space="preserve">Tn</text>
+<text class="sep" x="2408.3" y="810.2" text-anchor="middle">/</text>
+<rect class="cap" x="2420.5" y="785.1" width="64.2" height="35.6" rx="9"/>
+<path d="M2432.9,802.3 V811.5 H2444.3 V802.3" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2447.0" y="811.0" style="font-size:24.3px" xml:space="preserve">Tf</text>
+<text class="desc" x="2514.7" y="811.3">nearest test / this file</text>
+<rect class="cap" x="2332.0" y="832.1" width="64.2" height="35.6" rx="9"/>
+<path d="M2344.4,849.3 V858.5 H2355.8 V849.3" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2358.5" y="858.0" style="font-size:24.3px" xml:space="preserve">Ta</text>
+<text class="sep" x="2408.3" y="857.2" text-anchor="middle">/</text>
+<rect class="cap" x="2420.5" y="832.1" width="64.2" height="35.6" rx="9"/>
+<path d="M2432.9,849.3 V858.5 H2444.3 V849.3" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2447.0" y="858.0" style="font-size:24.3px" xml:space="preserve">Tl</text>
+<text class="desc" x="2514.7" y="858.3">whole suite / last run again</text>
+<rect class="cap" x="2332.0" y="879.1" width="64.2" height="35.6" rx="9"/>
+<path d="M2344.4,896.3 V905.5 H2355.8 V896.3" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2358.5" y="905.0" style="font-size:24.3px" xml:space="preserve">Tv</text>
+<text class="desc" x="2514.7" y="905.3">back to the last test file</text>
+<rect x="2308.0" y="956.6" width="736.0" height="461.8" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="2308.0" y="976.4" width="6" height="26.4" rx="3" fill="#a99cf5"/>
+<text class="head" x="2336.0" y="999.1">Debug</text>
+<text class="key" x="2897.6" y="997.9" style="font-size:21.1px;fill:#a99cf5" xml:space="preserve">F-keys  </text>
+<path d="M2995.9,990.3 V998.4 H3005.7 V990.3" fill="none" stroke="#7dcfff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3008.0" y="997.9" style="font-size:21.1px;fill:#a99cf5" xml:space="preserve">D</text>
+<line x1="2332.0" y1="1016.5" x2="3020.0" y2="1016.5" stroke="#1a2847" stroke-width="2"/>
+<rect class="cap" x="2332.0" y="1031.9" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="1057.8" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">F5</tspan></text>
+<text class="sep" x="2391.6" y="1057.0" text-anchor="middle">/</text>
+<rect class="cap" x="2403.7" y="1031.9" width="64.2" height="35.6" rx="9"/>
+<path d="M2416.1,1049.1 V1058.3 H2427.5 V1049.1" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2430.2" y="1057.8" style="font-size:24.3px" xml:space="preserve">Dc</text>
+<text class="desc" x="2514.7" y="1058.1">start / continue</text>
+<rect class="cap" x="2332.0" y="1078.9" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="1104.8" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">F9</tspan></text>
+<text class="sep" x="2391.6" y="1104.0" text-anchor="middle">/</text>
+<rect class="cap" x="2403.7" y="1078.9" width="64.2" height="35.6" rx="9"/>
+<path d="M2416.1,1096.1 V1105.3 H2427.5 V1096.1" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2430.2" y="1104.8" style="font-size:24.3px" xml:space="preserve">Db</text>
+<text class="desc" x="2514.7" y="1105.1">toggle breakpoint</text>
+<rect class="cap" x="2332.0" y="1125.9" width="64.2" height="35.6" rx="9"/>
+<path d="M2344.4,1143.1 V1152.3 H2355.8 V1143.1" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2358.5" y="1151.8" style="font-size:24.3px" xml:space="preserve">DB</text>
+<text class="desc" x="2514.7" y="1152.1">conditional breakpoint</text>
+<rect class="cap" x="2332.0" y="1172.9" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="1198.8" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">F10</tspan></text>
+<text class="sep" x="2405.6" y="1198.0" text-anchor="middle">/</text>
+<rect class="cap" x="2417.7" y="1172.9" width="64.2" height="35.6" rx="9"/>
+<path d="M2430.1,1190.1 V1199.3 H2441.5 V1190.1" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2444.2" y="1198.8" style="font-size:24.3px" xml:space="preserve">Dn</text>
+<text class="desc" x="2514.7" y="1199.1">step over</text>
+<rect class="cap" x="2332.0" y="1219.9" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="1245.8" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">F11</tspan></text>
+<text class="sep" x="2405.6" y="1245.0" text-anchor="middle">/</text>
+<rect class="cap" x="2417.7" y="1219.9" width="64.2" height="35.6" rx="9"/>
+<path d="M2430.1,1237.1 V1246.3 H2441.5 V1237.1" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2444.2" y="1245.8" style="font-size:24.3px" xml:space="preserve">Di</text>
+<text class="desc" x="2514.7" y="1246.1">step into</text>
+<rect class="cap" x="2332.0" y="1266.9" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="1292.8" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">F12</tspan></text>
+<text class="sep" x="2405.6" y="1292.0" text-anchor="middle">/</text>
+<rect class="cap" x="2417.7" y="1266.9" width="64.2" height="35.6" rx="9"/>
+<path d="M2430.1,1284.1 V1293.3 H2441.5 V1284.1" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2444.2" y="1292.8" style="font-size:24.3px" xml:space="preserve">Do</text>
+<text class="desc" x="2514.7" y="1293.1">step out</text>
+<rect class="cap" x="2332.0" y="1313.9" width="64.2" height="35.6" rx="9"/>
+<path d="M2344.4,1331.1 V1340.3 H2355.8 V1331.1" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2358.5" y="1339.8" style="font-size:24.3px" xml:space="preserve">Dl</text>
+<text class="sep" x="2408.3" y="1339.0" text-anchor="middle">/</text>
+<rect class="cap" x="2420.5" y="1313.9" width="64.2" height="35.6" rx="9"/>
+<path d="M2432.9,1331.1 V1340.3 H2444.3 V1331.1" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2447.0" y="1339.8" style="font-size:24.3px" xml:space="preserve">Dt</text>
+<text class="desc" x="2514.7" y="1340.1">run last / terminate</text>
+<rect class="cap" x="2332.0" y="1360.9" width="64.2" height="35.6" rx="9"/>
+<path d="M2344.4,1378.1 V1387.3 H2355.8 V1378.1" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2358.5" y="1386.8" style="font-size:24.3px" xml:space="preserve">Dr</text>
+<text class="sep" x="2408.3" y="1386.0" text-anchor="middle">/</text>
+<rect class="cap" x="2420.5" y="1360.9" width="64.2" height="35.6" rx="9"/>
+<path d="M2432.9,1378.1 V1387.3 H2444.3 V1378.1" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="2447.0" y="1386.8" style="font-size:24.3px" xml:space="preserve">Dv</text>
+<text class="desc" x="2514.7" y="1387.1">REPL / debug panel</text>
+<rect x="2308.0" y="1438.4" width="736.0" height="461.8" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="2308.0" y="1458.2" width="6" height="26.4" rx="3" fill="#5fd7c8"/>
+<text class="head" x="2336.0" y="1480.9">Textobjects</text>
+<text class="key" x="2840.0" y="1479.7" style="font-size:21.1px;fill:#5fd7c8" xml:space="preserve">d c y v + a / i</text>
+<line x1="2332.0" y1="1498.3" x2="3020.0" y2="1498.3" stroke="#1a2847" stroke-width="2"/>
+<rect class="cap" x="2332.0" y="1513.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="1539.6" style="font-size:24.3px" xml:space="preserve">iw</text>
+<text class="sep" x="2391.6" y="1538.8" text-anchor="middle">/</text>
+<rect class="cap" x="2403.7" y="1513.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2413.4" y="1539.6" style="font-size:24.3px" xml:space="preserve">iW</text>
+<text class="desc" x="2552.8" y="1539.9">word / WORD, up to whitespace</text>
+<rect class="cap" x="2332.0" y="1560.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="1586.6" style="font-size:24.3px" xml:space="preserve">aF</text>
+<text class="sep" x="2391.6" y="1585.8" text-anchor="middle">/</text>
+<rect class="cap" x="2403.7" y="1560.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2413.4" y="1586.6" style="font-size:24.3px" xml:space="preserve">iF</text>
+<text class="desc" x="2552.8" y="1586.9">function / its body</text>
+<rect class="cap" x="2332.0" y="1607.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="1633.6" style="font-size:24.3px" xml:space="preserve">aC</text>
+<text class="sep" x="2391.6" y="1632.8" text-anchor="middle">/</text>
+<rect class="cap" x="2403.7" y="1607.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2413.4" y="1633.6" style="font-size:24.3px" xml:space="preserve">iC</text>
+<text class="desc" x="2552.8" y="1633.9">class, module, struct</text>
+<rect class="cap" x="2332.0" y="1654.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="1680.6" style="font-size:24.3px" xml:space="preserve">ao</text>
+<text class="sep" x="2391.6" y="1679.8" text-anchor="middle">/</text>
+<rect class="cap" x="2403.7" y="1654.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2413.4" y="1680.6" style="font-size:24.3px" xml:space="preserve">io</text>
+<text class="desc" x="2552.8" y="1680.9">block: if, for, while</text>
+<rect class="cap" x="2332.0" y="1701.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="1727.6" style="font-size:24.3px" xml:space="preserve">af</text>
+<text class="sep" x="2391.6" y="1726.8" text-anchor="middle">/</text>
+<rect class="cap" x="2403.7" y="1701.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2413.4" y="1727.6" style="font-size:24.3px" xml:space="preserve">aa</text>
+<text class="desc" x="2552.8" y="1727.9">function call / argument</text>
+<rect class="cap" x="2332.0" y="1748.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="1774.6" style="font-size:24.3px" xml:space="preserve">at</text>
+<text class="sep" x="2391.6" y="1773.8" text-anchor="middle">/</text>
+<rect class="cap" x="2403.7" y="1748.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2413.4" y="1774.6" style="font-size:24.3px" xml:space="preserve">a)</text>
+<text class="desc" x="2552.8" y="1774.9">HTML tag / brackets, quotes</text>
+<rect class="cap" x="2332.0" y="1795.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="1821.6" style="font-size:24.3px" xml:space="preserve">sa</text>
+<text class="sep" x="2391.6" y="1820.8" text-anchor="middle">/</text>
+<rect class="cap" x="2403.7" y="1795.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2413.4" y="1821.6" style="font-size:24.3px" xml:space="preserve">sd</text>
+<text class="sep" x="2463.3" y="1820.8" text-anchor="middle">/</text>
+<rect class="cap" x="2475.4" y="1795.7" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="2485.1" y="1821.6" style="font-size:24.3px" xml:space="preserve">sr</text>
+<text class="desc" x="2552.8" y="1821.9">surround: add / delete / replace</text>
+<rect class="cap" x="2332.0" y="1842.7" width="103.4" height="35.6" rx="9"/>
+<text class="key" x="2341.7" y="1868.6" style="font-size:24.3px" xml:space="preserve">sa + t</text>
+<text class="sep" x="2447.6" y="1867.8" text-anchor="middle">/</text>
+<rect class="cap" x="2459.7" y="1842.7" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="2469.4" y="1868.6" style="font-size:24.3px" xml:space="preserve">?</text>
+<text class="desc" x="2552.8" y="1868.9">surround with a tag / ask both sides</text>
+<rect x="3064.0" y="40.0" width="736.0" height="414.8" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="3064.0" y="59.8" width="6" height="26.4" rx="3" fill="#89b4fa"/>
+<text class="head" x="3092.0" y="82.5">Buffers</text>
+<path d="M3751.9,73.7 V81.8 H3761.7 V73.7" fill="none" stroke="#7dcfff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3764.0" y="81.3" style="font-size:21.1px;fill:#89b4fa" xml:space="preserve">b</text>
+<line x1="3088.0" y1="99.9" x2="3776.0" y2="99.9" stroke="#1a2847" stroke-width="2"/>
+<rect class="cap" x="3088.0" y="115.3" width="53.0" height="35.6" rx="9"/>
+<path d="M3100.4,132.5 V141.7 H3111.8 V132.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3117.2,132.5 V141.7 H3128.6 V132.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="desc" x="3279.1" y="141.5">list and switch<tspan class="note" dx="14">C-x closes</tspan></text>
+<rect class="cap" x="3088.0" y="162.3" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="188.2" style="font-size:24.3px" xml:space="preserve">öb</text>
+<text class="sep" x="3147.6" y="187.4" text-anchor="middle">/</text>
+<rect class="cap" x="3159.7" y="162.3" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="3169.4" y="188.2" style="font-size:24.3px" xml:space="preserve">äb</text>
+<text class="desc" x="3279.1" y="188.5">previous / next<tspan class="note" dx="14">öB äB ends</tspan></text>
+<rect class="cap" x="3088.0" y="209.3" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="235.2" style="font-size:24.3px" xml:space="preserve">:b#</text>
+<text class="desc" x="3279.1" y="235.5">the one before, and back again</text>
+<rect class="cap" x="3088.0" y="256.3" width="117.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="282.2" style="font-size:24.3px" xml:space="preserve">:b name</text>
+<text class="desc" x="3279.1" y="282.5">by name, Tab completes</text>
+<rect class="cap" x="3088.0" y="303.3" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="329.2" style="font-size:24.3px" xml:space="preserve">:ls</text>
+<text class="sep" x="3161.6" y="328.4" text-anchor="middle">/</text>
+<rect class="cap" x="3173.7" y="303.3" width="75.4" height="35.6" rx="9"/>
+<text class="key" x="3183.4" y="329.2" style="font-size:24.3px" xml:space="preserve">:b 3</text>
+<text class="desc" x="3279.1" y="329.5">list with numbers / go to 3</text>
+<rect class="cap" x="3088.0" y="350.3" width="50.2" height="35.6" rx="9"/>
+<path d="M3100.4,367.5 V376.7 H3111.8 V367.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3114.5" y="376.2" style="font-size:24.3px" xml:space="preserve">w</text>
+<text class="desc" x="3279.1" y="376.5">write buffer</text>
+<rect class="cap" x="3088.0" y="397.3" width="64.2" height="35.6" rx="9"/>
+<path d="M3100.4,414.5 V423.7 H3111.8 V414.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3114.5" y="423.2" style="font-size:24.3px" xml:space="preserve">bd</text>
+<text class="sep" x="3164.3" y="422.4" text-anchor="middle">/</text>
+<rect class="cap" x="3176.5" y="397.3" width="64.2" height="35.6" rx="9"/>
+<path d="M3188.9,414.5 V423.7 H3200.3 V414.5" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3203.0" y="423.2" style="font-size:24.3px" xml:space="preserve">bD</text>
+<text class="desc" x="3279.1" y="423.5">close buffer / discard changes</text>
+<rect x="3064.0" y="474.8" width="736.0" height="641.7" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="3064.0" y="494.6" width="6" height="26.4" rx="3" fill="#7aa2f7"/>
+<text class="head" x="3092.0" y="517.3">LSP</text>
+<text class="key" x="3752.0" y="516.1" style="font-size:21.1px;fill:#7aa2f7" xml:space="preserve">gr</text>
+<line x1="3088.0" y1="534.7" x2="3776.0" y2="534.7" stroke="#1a2847" stroke-width="2"/>
+<rect class="cap" x="3088.0" y="550.1" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="576.0" style="font-size:24.3px" xml:space="preserve">K</text>
+<text class="sep" x="3133.6" y="575.2" text-anchor="middle">/</text>
+<rect class="cap" x="3145.7" y="550.1" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="3155.4" y="576.0" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>s</text>
+<text class="desc" x="3270.7" y="576.3">hover / signature help<tspan class="note" dx="14">insert</tspan></text>
+<rect class="cap" x="3088.0" y="597.1" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="623.0" style="font-size:24.3px" xml:space="preserve">grd</text>
+<text class="sep" x="3161.6" y="622.2" text-anchor="middle">/</text>
+<rect class="cap" x="3173.7" y="597.1" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="3183.4" y="623.0" style="font-size:24.3px" xml:space="preserve">gri</text>
+<text class="desc" x="3270.7" y="623.3">definition / implementation</text>
+<rect class="cap" x="3088.0" y="644.1" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="670.0" style="font-size:24.3px" xml:space="preserve">grr</text>
+<text class="sep" x="3161.6" y="669.2" text-anchor="middle">/</text>
+<rect class="cap" x="3173.7" y="644.1" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="3183.4" y="670.0" style="font-size:24.3px" xml:space="preserve">grt</text>
+<text class="desc" x="3270.7" y="670.3">references / type definition</text>
+<rect class="cap" x="3088.0" y="691.1" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="717.0" style="font-size:24.3px" xml:space="preserve">grn</text>
+<text class="sep" x="3161.6" y="716.2" text-anchor="middle">/</text>
+<rect class="cap" x="3173.7" y="691.1" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="3183.4" y="717.0" style="font-size:24.3px" xml:space="preserve">gra</text>
+<text class="desc" x="3270.7" y="717.3">rename / code action</text>
+<rect class="cap" x="3088.0" y="738.1" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="764.0" style="font-size:24.3px" xml:space="preserve">grx</text>
+<text class="sep" x="3161.6" y="763.2" text-anchor="middle">/</text>
+<rect class="cap" x="3173.7" y="738.1" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="3183.4" y="764.0" style="font-size:24.3px" xml:space="preserve">gO</text>
+<text class="desc" x="3270.7" y="764.3">run codelens / doc symbols</text>
+<rect class="cap" x="3088.0" y="785.1" width="64.2" height="35.6" rx="9"/>
+<path d="M3100.4,802.3 V811.5 H3111.8 V802.3" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3114.5" y="811.0" style="font-size:24.3px" xml:space="preserve">cr</text>
+<text class="desc" x="3270.7" y="811.3">references in a picker</text>
+<rect class="cap" x="3088.0" y="832.1" width="64.2" height="35.6" rx="9"/>
+<path d="M3100.4,849.3 V858.5 H3111.8 V849.3" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3114.5" y="858.0" style="font-size:24.3px" xml:space="preserve">ci</text>
+<text class="sep" x="3164.3" y="857.2" text-anchor="middle">/</text>
+<rect class="cap" x="3176.5" y="832.1" width="64.2" height="35.6" rx="9"/>
+<path d="M3188.9,849.3 V858.5 H3200.3 V849.3" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3203.0" y="858.0" style="font-size:24.3px" xml:space="preserve">co</text>
+<text class="desc" x="3270.7" y="858.3">incoming / outgoing calls</text>
+<rect class="cap" x="3088.0" y="879.1" width="64.2" height="35.6" rx="9"/>
+<path d="M3100.4,896.3 V905.5 H3111.8 V896.3" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3114.5" y="905.0" style="font-size:24.3px" xml:space="preserve">ca</text>
+<text class="sep" x="3164.3" y="904.2" text-anchor="middle">/</text>
+<rect class="cap" x="3176.5" y="879.1" width="64.2" height="35.6" rx="9"/>
+<path d="M3188.9,896.3 V905.5 H3200.3 V896.3" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3203.0" y="905.0" style="font-size:24.3px" xml:space="preserve">cA</text>
+<text class="desc" x="3270.7" y="905.3">swap argument next / prev</text>
+<rect class="cap" x="3088.0" y="926.1" width="50.2" height="35.6" rx="9"/>
+<path d="M3100.4,943.3 V952.5 H3111.8 V943.3" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3114.5" y="952.0" style="font-size:24.3px" xml:space="preserve">f</text>
+<text class="desc" x="3270.7" y="952.3">format buffer or selection</text>
+<text class="sub" x="3088.0" y="994.6" fill="#7aa2f7" fill-opacity="0.8">DIAGNOSTICS</text>
+<line x1="3260.0" y1="989.3" x2="3776.0" y2="989.3" stroke="#1a2847" stroke-width="1.5"/>
+<rect class="cap" x="3088.0" y="1012.0" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="1037.9" style="font-size:24.3px" xml:space="preserve">öd</text>
+<text class="sep" x="3147.6" y="1037.1" text-anchor="middle">/</text>
+<rect class="cap" x="3159.7" y="1012.0" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="3169.4" y="1037.9" style="font-size:24.3px" xml:space="preserve">äd</text>
+<text class="desc" x="3270.7" y="1038.2">previous / next<tspan class="note" dx="14">öD äD ends</tspan></text>
+<rect class="cap" x="3088.0" y="1059.0" width="50.2" height="35.6" rx="9"/>
+<path d="M3100.4,1076.2 V1085.4 H3111.8 V1076.2" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3114.5" y="1084.9" style="font-size:24.3px" xml:space="preserve">e</text>
+<text class="sep" x="3150.3" y="1084.1" text-anchor="middle">/</text>
+<rect class="cap" x="3162.5" y="1059.0" width="50.2" height="35.6" rx="9"/>
+<path d="M3174.9,1076.2 V1085.4 H3186.3 V1076.2" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3189.0" y="1084.9" style="font-size:24.3px" xml:space="preserve">q</text>
+<text class="desc" x="3270.7" y="1085.2">float / to location list</text>
+<rect x="3064.0" y="1136.5" width="736.0" height="414.8" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="3064.0" y="1156.3" width="6" height="26.4" rx="3" fill="#89b4fa"/>
+<text class="head" x="3092.0" y="1179.0">Edit</text>
+<line x1="3088.0" y1="1196.4" x2="3776.0" y2="1196.4" stroke="#1a2847" stroke-width="2"/>
+<rect class="cap" x="3088.0" y="1211.8" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="1237.7" style="font-size:24.3px" xml:space="preserve">J</text>
+<text class="desc" x="3251.1" y="1238.0">join lines, cursor stays</text>
+<rect class="cap" x="3088.0" y="1258.8" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="1284.7" style="font-size:24.3px" xml:space="preserve">&lt;</text>
+<text class="sep" x="3133.6" y="1283.9" text-anchor="middle">/</text>
+<rect class="cap" x="3145.7" y="1258.8" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="3155.4" y="1284.7" style="font-size:24.3px" xml:space="preserve">&gt;</text>
+<text class="desc" x="3251.1" y="1285.0">shift, keep selection<tspan class="note" dx="14">visual</tspan></text>
+<rect class="cap" x="3088.0" y="1305.8" width="50.2" height="35.6" rx="9"/>
+<path d="M3100.4,1323.0 V1332.2 H3111.8 V1323.0" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3114.5" y="1331.7" style="font-size:24.3px" xml:space="preserve">p</text>
+<text class="desc" x="3251.1" y="1332.0">paste over, keep register<tspan class="note" dx="14">visual</tspan></text>
+<rect class="cap" x="3088.0" y="1352.8" width="50.2" height="35.6" rx="9"/>
+<path d="M3100.4,1370.0 V1379.2 H3111.8 V1370.0" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3114.5" y="1378.7" style="font-size:24.3px" xml:space="preserve">d</text>
+<text class="desc" x="3251.1" y="1379.0">delete to black hole register</text>
+<rect class="cap" x="3088.0" y="1399.8" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="1425.7" style="font-size:24.3px" xml:space="preserve">gcc</text>
+<text class="sep" x="3161.6" y="1424.9" text-anchor="middle">/</text>
+<rect class="cap" x="3173.7" y="1399.8" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="3183.4" y="1425.7" style="font-size:24.3px" xml:space="preserve">gc</text>
+<text class="desc" x="3251.1" y="1426.0">toggle comment</text>
+<rect class="cap" x="3088.0" y="1446.8" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="1472.7" style="font-size:24.3px" xml:space="preserve">"0p</text>
+<text class="desc" x="3251.1" y="1473.0">paste last yank, not delete</text>
+<rect class="cap" x="3088.0" y="1493.8" width="64.2" height="35.6" rx="9"/>
+<path d="M3100.4,1511.0 V1520.2 H3111.8 V1511.0" fill="none" stroke="#7dcfff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="key" x="3114.5" y="1519.7" style="font-size:24.3px" xml:space="preserve">cw</text>
+<text class="desc" x="3251.1" y="1520.0">trim trailing whitespace</text>
+<rect x="3064.0" y="1571.3" width="736.0" height="320.8" rx="20" fill="#0e182d" fill-opacity="0.82" stroke="#1f3056" stroke-width="2"/>
+<rect x="3064.0" y="1591.1" width="6" height="26.4" rx="3" fill="#7dcfff"/>
+<text class="head" x="3092.0" y="1613.8">Visual</text>
+<line x1="3088.0" y1="1631.2" x2="3776.0" y2="1631.2" stroke="#1a2847" stroke-width="2"/>
+<rect class="cap" x="3088.0" y="1646.6" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="1672.5" style="font-size:24.3px" xml:space="preserve">v</text>
+<text class="sep" x="3133.6" y="1671.7" text-anchor="middle">/</text>
+<rect class="cap" x="3145.7" y="1646.6" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="3155.4" y="1672.5" style="font-size:24.3px" xml:space="preserve">V</text>
+<text class="sep" x="3191.3" y="1671.7" text-anchor="middle">/</text>
+<rect class="cap" x="3203.4" y="1646.6" width="61.4" height="35.6" rx="9"/>
+<text class="key" x="3213.1" y="1672.5" style="font-size:24.3px" xml:space="preserve"><tspan class="mod">C-</tspan>q</text>
+<text class="desc" x="3294.8" y="1672.8">char / line / block</text>
+<rect class="cap" x="3088.0" y="1693.6" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="1719.5" style="font-size:24.3px" xml:space="preserve">gv</text>
+<text class="sep" x="3147.6" y="1718.7" text-anchor="middle">/</text>
+<rect class="cap" x="3159.7" y="1693.6" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="3169.4" y="1719.5" style="font-size:24.3px" xml:space="preserve">o</text>
+<text class="desc" x="3294.8" y="1719.8">reselect / other end</text>
+<rect class="cap" x="3088.0" y="1740.6" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="1766.5" style="font-size:24.3px" xml:space="preserve">än</text>
+<text class="sep" x="3147.6" y="1765.7" text-anchor="middle">/</text>
+<rect class="cap" x="3159.7" y="1740.6" width="47.4" height="35.6" rx="9"/>
+<text class="key" x="3169.4" y="1766.5" style="font-size:24.3px" xml:space="preserve">ön</text>
+<text class="desc" x="3294.8" y="1766.8">next / prev syntax node</text>
+<rect class="cap" x="3088.0" y="1787.6" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="1813.5" style="font-size:24.3px" xml:space="preserve">I</text>
+<text class="sep" x="3133.6" y="1812.7" text-anchor="middle">/</text>
+<rect class="cap" x="3145.7" y="1787.6" width="33.4" height="35.6" rx="9"/>
+<text class="key" x="3155.4" y="1813.5" style="font-size:24.3px" xml:space="preserve">A</text>
+<text class="desc" x="3294.8" y="1813.8">insert / append on every line<tspan class="note" dx="14">block</tspan></text>
+<rect class="cap" x="3088.0" y="1834.6" width="89.4" height="35.6" rx="9"/>
+<text class="key" x="3097.7" y="1860.5" style="font-size:24.3px" xml:space="preserve">g <tspan class="mod">C-</tspan>a</text>
+<text class="desc" x="3294.8" y="1860.8">number a column 1, 2, 3 …</text>
+</svg>
