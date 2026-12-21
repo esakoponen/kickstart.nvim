@@ -1,8 +1,9 @@
 # Language runtimes
 
-Mason installs the language servers, but five of them run on top of a toolchain that Mason does
-not install. Without it the server either fails to install or installs and never attaches. Install
-only the languages you work in; nothing else in the config depends on them.
+Mason attempts to install all configured tools at startup. RubyGems and the .NET SDK are needed
+for the Ruby and C# packages to install. Elixir, Erlang and Rust need their toolchains to run the
+installed tools or use them in a project. See [the Arch setup commands](LINUX-SETUP.md#arch-linux)
+for the system packages, including the Node and Python prerequisites for other Mason tools.
 
 | Language | Mason installs | Needs from you |
 |---|---|---|
@@ -37,7 +38,7 @@ The C compiler comes from `build-essential` / `base-devel` in [LINUX-SETUP.md](L
     sudo apt install dotnet-sdk-10.0
 
     # Arch
-    sudo pacman -S dotnet-sdk
+    sudo pacman -Syu --needed dotnet-sdk-10.0
 
 Check with `dotnet --list-sdks`: a `10.x` line must be present. Older SDKs can stay alongside it.
 
@@ -57,8 +58,8 @@ ElixirLS needs Elixir ≥ 1.16 on OTP ≥ 26, and each Elixir build is compiled 
     export PATH=$installs_dir/elixir/1.20.5-otp-29/bin:$PATH
     iex
 
-    # Arch (pulls in erlang)
-    sudo pacman -S elixir
+    # Arch (pulls in erlang-core)
+    sudo pacman -Syu --needed elixir rebar3
 
 `mix format`, which conform uses for Elixir, ships with Elixir.
 

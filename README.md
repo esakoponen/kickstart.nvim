@@ -11,9 +11,11 @@ platform; the few platform differences are handled inside `init.lua`.
 
 - **Neovim 0.13 nightly** on every machine. Stable releases lack APIs this config uses. Ways to
   install it: [INSTALLING-NEOVIM.md](INSTALLING-NEOVIM.md).
-- `git`, `curl`, `unzip`, a C compiler (treesitter builds its parsers), `fzf`, `ripgrep` and `fd`.
-  Package lists for Ubuntu, WSL and Arch: [LINUX-SETUP.md](LINUX-SETUP.md).
-- The toolchain of each language you work in, for its language server:
+- Before the first launch, install the system packages for `vim.pack`, Tree-sitter (including
+  `tree-sitter-cli` and a C compiler), Mason and file search. The Arch commands are in
+  [LINUX-SETUP.md](LINUX-SETUP.md#arch-linux).
+- Mason installs the configured tools on startup. Set up their package managers and language
+  runtimes first. See [LINUX-SETUP.md](LINUX-SETUP.md#3-packages) and
   [LANGUAGE-RUNTIMES.md](LANGUAGE-RUNTIMES.md).
 - No Nerd Font: icons are ASCII letters.
 

@@ -25,13 +25,60 @@ them level.
 
 ## 3. Packages
 
-    # Debian / Ubuntu
+Install these before starting Neovim with this config.
+
+### Arch Linux
+
+```sh
+sudo pacman -Syu --needed base-devel git curl tar gzip unzip tree-sitter-cli fzf ripgrep fd python
+```
+
+- `git` clones plugins for `vim.pack`. `curl`, `tar`, `gzip` and `unzip` let Mason download and
+  unpack tools such as `clangd` and `codelldb`. [Mason requirements](https://github.com/mason-org/mason.nvim#requirements)
+- `nvim-treesitter` uses the `tree-sitter` executable from `tree-sitter-cli` (0.26.1 or later) and
+  the C compiler from `base-devel` to build parsers. [nvim-treesitter requirements](https://github.com/nvim-treesitter/nvim-treesitter#requirements) · [Arch package](https://archlinux.org/packages/extra/x86_64/tree-sitter-cli/)
+- `fzf`, `ripgrep` and `fd` power file and text search. Mason uses Python virtual environments for
+  tools such as `debugpy` and `clang-format`.
+
+Mason uses `node` and `npm` to install Pyright, the web language servers, and tools such as
+Prettier and Stylelint. If you already manage Node with `nvm`, check that both `node --version`
+and `npm --version` work in the shell that launches Neovim. For a system installation, use pacman.
+
+```sh
+sudo pacman -Syu --needed nodejs npm
+```
+
+This config asks Mason to install its full tool list at startup. Install the Ruby and .NET
+prerequisites before the first run, and the Elixir, Erlang and Rust toolchains to run the
+corresponding tools.
+
+```sh
+sudo pacman -Syu --needed ruby dotnet-sdk-10.0 elixir rebar3 rustup
+rustup default stable
+rustup component add rustfmt clippy rust-src
+```
+
+`ruby` pulls in `rubygems` for `ruby-lsp` and `rubocop`. `dotnet-sdk-10.0` provides the SDK and
+runtime for `csharp-ls`. `rebar3` also pulls in Erlang components such as Dialyzer. See
+[LANGUAGE-RUNTIMES.md](LANGUAGE-RUNTIMES.md) for what each toolchain provides.
+
+For `clipboard=unnamedplus` on a desktop, install the clipboard tool for your session.
+
+```sh
+# Wayland
+sudo pacman -Syu --needed wl-clipboard
+
+# X11
+sudo pacman -Syu --needed xclip
+```
+
+### Debian / Ubuntu
+
     sudo apt install build-essential git curl unzip fzf ripgrep fd-find
 
-    # Arch
-    sudo pacman -S base-devel git curl unzip fzf ripgrep fd
-
-`build-essential` is required: treesitter compiles parsers on first use.
+`build-essential` provides the C compiler. Install
+[Tree-sitter CLI 0.26.1 or later](https://github.com/tree-sitter/tree-sitter/releases) and ensure
+`tree-sitter --version` works before starting Neovim.
 
 Ubuntu names the fd binary `fdfind`; link it so fzf-lua finds it:
 
@@ -50,11 +97,21 @@ Ubuntu names the fd binary `fdfind`; link it so fzf-lua finds it:
 
     nvim
 
-vim.pack lists the plugins it is about to install and asks to proceed; answer **Yes**. Then
-treesitter compiles its parsers and mason fetches the servers, formatters and debug adapters in
-the background. When they have finished:
+vim.pack lists the plugins it is about to install and asks to proceed. Answer **Yes** and leave
+Neovim open while Tree-sitter compiles its parsers and Mason installs the servers, formatters and
+debug adapters. Check their status when they finish.
 
-    :checkhealth        " or <leader>rh
+    :checkhealth nvim-treesitter mason
+    :Mason
+
+If the first run failed before you installed the prerequisites, restart Neovim and run
+`:MasonToolsInstall` to retry missing tools. Use `:MasonLog` to inspect any remaining install
+failures. Tree-sitter retries missing parsers on startup. If an installed parser needs to be
+refreshed, run `:TSUpdate`.
+
+Mason's health report also checks optional tools. Warnings for `wget` when `curl` is available,
+system `pip` when Python virtual environments work, and toolchains such as Java and Go can be
+ignored for this config's current tool list.
 
 ## 6. Language runtimes, as needed
 

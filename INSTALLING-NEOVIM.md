@@ -8,6 +8,8 @@ uses APIs that stable releases do not have yet (`vim.hl.hl_op()`, and nvim-dap-v
 
 Keep the machines on roughly the same nightly; update them together.
 
+Before opening the config on Linux, install the [plugin and tool prerequisites](LINUX-SETUP.md#3-packages).
+
 ## Your config and plugins do not move
 
 Whatever the install method, Neovim reads and writes the same folders, so switching methods keeps
