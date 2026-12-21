@@ -935,6 +935,7 @@ require('blink.cmp').setup({
 -- [ ] Add the 'ruby-lsp-rails' gem to the project for Rails-aware features
 -- [x] Rust          -> rust_analyzer (with clippy as the check command)
 -- [x] Lua           -> lua_ls
+-- [~] QML/Quickshell -> qmlls, when Qt's language server is on PATH
 -- [x] HTML          -> html
 -- [x] CSS           -> cssls
 -- [x] JavaScript    -> ts_ls (+ eslint for lint diagnostics/code actions)
@@ -1067,6 +1068,17 @@ require('mason-tool-installer').setup({ ensure_installed = ensure_installed })
 for name, server in pairs(servers) do
   vim.lsp.config(name, server)
   vim.lsp.enable(name)
+end
+
+-- Use Qt's system-provided QML server and prefer the Quickshell project root for its generated import paths.
+local qmlls = vim.fn.exepath('qmlls')
+if qmlls == '' then qmlls = vim.fn.exepath('qmlls6') end
+if qmlls ~= '' then
+  vim.lsp.config('qmlls', {
+    cmd = { qmlls },
+    root_markers = { { '.qmlls.ini', 'shell.qml' }, 'CMakeLists.txt', '.git' },
+  })
+  vim.lsp.enable('qmlls')
 end
 
 -- [[ Formatting ]]
